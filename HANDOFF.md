@@ -1,21 +1,20 @@
 # Batak Toba Play — Handoff
 
-## Resume from current public state
+## Current checkpoint
 
-The public browser app remains an empty-state product while engineering continues. Main before the active exposure cleanup was 9948b2047980a7e6516739001efac101ecc9039c, tree f529d2ab8e17d5bba87382e3949f2dcca0b3ae4e. PR #245 is merged and its exact-head Verify passed; the main workflow and direct live readback must be checked independently.
+Main is 330733209f615bb85c9212d6e6b2d09a1aab8569 (tree 9825ba6ada88e98573c5a478af2fef763bcf4804). PR #246 removed unnecessary source-specific metadata from the current public tree and merged from exact head f051c1046d34556c7558124b16424600e876ec37. Exact-head Verify #46170121251 and post-main Verify #46170589288 passed. The full CI workflow covered unit/browser/accessibility/Lighthouse checks, public artifact integrity, and committed-dist drift.
 
-The active change sanitizes source-specific metadata and examples in the current public tree, keeps published pools and lessons empty, empties the public source registry, and adds regression coverage. Do not copy restricted source data or metadata into this repository without verified publication permission.
+Cloudflare reported a successful provider build for PR head f051c104 (build a34db7f9-8954-4ef8-a4b0-3b51781b1a39). Direct live response identity remains NOT_VERIFIED: available readback tools could not provide page content. Treat the provider build and live response as separate evidence.
 
-## Next actions
+## Current public state
 
-1. Verify the branch base and head against current GitHub refs before writing.
-2. Run publication-boundary tests and the complete verification workflow.
-3. Open a PR and require exact-head CI success before merging with the expected head SHA.
-4. Verify post-main CI, provider build, and direct live response separately.
-5. Update STATUS.md, HANDOFF.md, MASTER_EXECUTION_PLAN.md, and WORK_QUEUE.csv with exact Web commit/run evidence and readiness states.
-6. Continue responsive UX, quiz/lesson flow, flashcards, dictionary, mistake review, spaced repetition, 5–10 minute sessions, accessibility, privacy/security, performance, PWA/offline, and browser testing with isolated synthetic fixtures.
-7. Continue source discovery only in the approved restricted workflow. Public readiness remains DATA_READY=NO, PUBLICATION_READY=NO, LEARNING_READY=NO, and MONETIZATION_READY=DEFERRED.
+The published learning pools and lessons are empty, the source registry is empty, and zero-pool topic pages remain noindex. No source-specific metadata or learner records were moved into this public repository. Historical Git/deployment exposure remains documented; no history rewrite or purge is claimed.
 
-## Evidence limits
+Readiness: ENGINEERING_READY=YES; DATA_READY=NO; PUBLICATION_READY=NO; LEARNING_READY=NO; MONETIZATION_READY=DEFERRED.
 
-A passing build or provider check is not proof of live response identity. Historical reports document earlier Git and deployment exposure; no history rewrite or old-deployment purge is implied.
+## Resume
+
+1. Continue desktop/mobile browser UX and learning flow work independently of source readiness. Prioritize uncovered responsive, keyboard/touch, mistake-review, spaced-repetition, session, and offline paths from current main.
+2. Run the current exact-head CI workflow for each change; keep browser fixtures synthetic and isolated from production data.
+3. Continue source discovery and rights/provenance checks in the private Engine workflow. Do not copy restricted metadata or content here without verified publication permission.
+4. Keep direct live response verification open until a supported method can confirm the deployed artifact.
