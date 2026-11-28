@@ -2,11 +2,12 @@
 
 ## Latest verified checkpoint — 2026-11-28
 
-- Public main: 330733209f615bb85c9212d6e6b2d09a1aab8569; tree 9825ba6ada88e98573c5a478af2fef763bcf4804.
-- PR #246 merged from expected head f051c1046d34556c7558124b16424600e876ec37. Exact-head Verify #46170121251 and post-main Verify #46170589288 both succeeded.
-- Exact-head CI passed the full verification workflow, including unit, browser, accessibility, Lighthouse, artifact, and committed-dist checks. Local checks also passed: 252/252 unit tests, site/governance checks, performance budget, smoke test, build, and post-commit dist drift.
-- Cloudflare reported a successful provider build for PR head f051c104 (build a34db7f9-8954-4ef8-a4b0-3b51781b1a39). This is provider-build evidence for that PR head; production live response identity remains NOT_VERIFIED.
-- Direct live readback could not be completed with the available page reader/browser. The browser navigation failed and the subsequent observation was blocked by the browser URL policy; no live page content was verified.
+- Public `main`: `792cd7b1fe760eadf3e87a2c0786c7f9dc3b2d44`; tree `91fa21429840cd37d3259db7b2fe69aa0e3b4f61`.
+- PR #248 merged from expected head `3cb9fe8e8d8982023aab9207c666ddc2b6c87239`. It gives the game setup's mode and session-size control groups accessible names and adds a browser regression for those names, control counts, and the 320 px layout.
+- Exact-head Verify #46172607135 passed. Post-merge Verify #46173168475 passed on current `main`.
+- Cloudflare reported deployment success for commit `3cb9fe8e`, provider build `c32f80ff-7306-40b6-b1bf-1634d12cb091`. This confirms the provider build only; production live response identity remains NOT_VERIFIED.
+- Local checks on the PR worktree also passed: site/governance check, 252/252 unit tests, production build, performance budget, end-to-end browser suite, and committed-dist drift check.
+- Prior privacy cleanup remains current-tree only. PR #246 removed unnecessary source-specific metadata and linguistic examples; PR #247 recorded the cleanup checkpoint. No Git history rewrite or prior-deployment purge is claimed.
 
 ## Public content state
 

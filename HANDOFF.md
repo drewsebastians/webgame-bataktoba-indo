@@ -2,9 +2,9 @@
 
 ## Current checkpoint
 
-Main is 330733209f615bb85c9212d6e6b2d09a1aab8569 (tree 9825ba6ada88e98573c5a478af2fef763bcf4804). PR #246 removed unnecessary source-specific metadata from the current public tree and merged from exact head f051c1046d34556c7558124b16424600e876ec37. Exact-head Verify #46170121251 and post-main Verify #46170589288 passed. The full CI workflow covered unit/browser/accessibility/Lighthouse checks, public artifact integrity, and committed-dist drift.
+Public `main` is `792cd7b1fe760eadf3e87a2c0786c7f9dc3b2d44` (tree `91fa21429840cd37d3259db7b2fe69aa0e3b4f61`). PR #248 added accessible labels for game setup control groups and a 320 px browser regression. Exact-head Verify #46172607135 and post-merge Verify #46173168475 both passed.
 
-Cloudflare reported a successful provider build for PR head f051c104 (build a34db7f9-8954-4ef8-a4b0-3b51781b1a39). Direct live response identity remains NOT_VERIFIED: available readback tools could not provide page content. Treat the provider build and live response as separate evidence.
+Cloudflare reported deployment success for commit `3cb9fe8e` (provider build `c32f80ff-7306-40b6-b1bf-1634d12cb091`). Direct live response identity remains NOT_VERIFIED; available readback could not provide page content. Treat provider and live-response evidence separately.
 
 ## Current public state
 
