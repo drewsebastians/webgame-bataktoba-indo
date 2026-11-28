@@ -1,34 +1,28 @@
-# Source Ingestion Contract — Batak Toba Play (consumer-side v2)
+# Source Ingestion Contract — Batak Toba Play
 
-**Active reference:** [Upstream webgame data handoff](UPSTREAM_WEBGAME_DATA_HANDOFF.md) and [browser product plan](ACTIVE_BROWSER_PRODUCT_PLAN_2026-10-31.md). This document specifies the existing **consumer** staging bridge, **not** authorization to copy from private upstream. No mandatory human linguistic review gate; automated evidence qualification is distinct from source and release rights.
+This document defines a future consumer-side schema boundary. It is not a source record, rights grant, or permission to transfer data.
 
-## Existing staging shape
+## Candidate shape
 
-```json
-{
-  "sourceId": "synthetic-fixture-source",
-  "licenseStatus": "REQUIRES_LEGAL_REVIEW",
-  "records": [
-    {
-      "externalRecordId": "example-only-001",
-      "batak": "SYNTHETIC_NOT_A_REAL_BATAK_WORD",
-      "indonesian": "CONTOH BUKAN TERJEMAHAN",
-      "sourceReference": "test fixture only",
-      "sourceType": "synthetic-test",
-      "notes": "Never ingest/publish"
-    }
-  ]
-}
-```
+A candidate item may include:
 
-**This example is intentionally not publishable.** Current actual staging may not accept every new upstream column; an explicit adapter and schema tests are required. The upstream private repository will administer `source_id/source_family_id/rights/record/evidence/sense/alternatives/topic/mode_eligibility` in [the field dictionary](UPSTREAM_WEBGAME_DATA_HANDOFF.md).
+- Stable item ID and item type.
+- Batak Toba content, Indonesian alignment, and explicit alternatives.
+- Sense and dialect context, topic mapping, and per-game eligibility.
+- Source provenance, source-family lineage, evidence and conflict state.
+- Source-specific processing, retention, publication, attribution, and commercial-use permissions.
+
+Schema validation must reject missing or contradictory required fields. Unknown rights, provenance, evidence, sense, or eligibility fail closed. No private or restricted source metadata is copied into this repository unless publication of that metadata is verified separately.
+
+Synthetic browser and adapter fixtures use clearly marked synthetic tokens and are isolated from production pools.
 
 ## Invariant gates
 
-1. No source may be transferred from the upstream **private-only/noncommercial** research vault to this **public** repository/Pages without separately documented permission for public redistribution/use and an explicit authorized scope change upstream.
-2. Per-record quality, linguistic dialect (`bbc`), ambiguous alternatives, source independence, type and theme are independently validated. No synthetic fixtures in `data/published` or deployed `dist`.
-3. Existing staging uses `sourceId, externalRecordId, batak, indonesian`; map richer fields explicitly rather than losing senses, accepted alternatives, conflicts or rights metadata.
-4. Never auto-publish blocked or unknown-rights records, or grant `APPROVED_FOR_INGESTION` from private access alone. Preserve stable item IDs and revocation links.
-5. `source:validate` -> `source:preview` -> `source:import --apply` -> `content:publish` -> `verify:release` apply **only after** legal and project-scope gates pass. Execute tests with isolated synthetic fixtures in the meantime.
+1. Verify source-specific authority for the intended processing and storage before source-content access.
+2. Verify publication authority for both a learner item and its associated metadata before public transfer.
+3. Preserve source-family independence, provenance, alternatives, conflicts, topic mapping, and game-specific eligibility.
+4. HUMAN_REVIEWED requires documented human inspection; automated evidence checks do not set that state.
+5. Keep published pools empty and topic pages noindex while any required gate is unresolved.
+6. Passing schema, CI, build, or deployment checks is ENGINEERING_READY evidence only.
 
-Development work on browser UI/engine/testing proceeds in parallel with source gathering. Maintain public-safe 0 content until actual authorization and a validated adapter are demonstrated.
+The current public data workflow is disabled. Source discovery can proceed separately in an approved restricted location while website engineering continues in parallel.

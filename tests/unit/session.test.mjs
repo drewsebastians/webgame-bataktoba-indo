@@ -85,9 +85,9 @@ describe("buildDailyQueue", () => {
 
   it("keeps only the highest-priority item when senses share a Batak prompt", () => {
     const items = [
-      { id: "word-sense-one", batak: "Horas", indonesia: "salam" },
-      { id: "word-sense-two", batak: " horas ", indonesia: "sehat" },
-      { id: "word-unique", batak: "Mauliate", indonesia: "terima kasih" },
+      { id: "word-sense-one", batak: "SYNTHETIC_BT_SENSE", indonesia: "SYNTHETIC_ID_SENSE_A" },
+      { id: "word-sense-two", batak: " synthetic_bt_sense ", indonesia: "SYNTHETIC_ID_SENSE_B" },
+      { id: "word-unique", batak: "SYNTHETIC_BT_UNIQUE", indonesia: "SYNTHETIC_ID_UNIQUE TOKEN" },
     ];
     const stats = {
       "word-sense-two": { seen: 1, nextReviewAt: NOW - 1000 },

@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "generatedAt": "2026-09-02T07:30:00Z",
   "minPoolItemsForPublication": 8,
-  "note": "Published lessons only. Draft definitions live in data/candidates/lesson-drafts.json (internal editorial input); public topic pages are driven by topics.json. Licensing: REQUIRES_LEGAL_REVIEW - publicationAllowed: false. No lessons published pending rights resolution.",
+  "note": "No lessons are published. Public release requires verified source permission, provenance, quality checks, and documented human review where claimed.",
   "published": [],
   "counts": {
     "publishedLessons": 0,

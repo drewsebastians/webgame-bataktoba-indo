@@ -2,16 +2,16 @@
 
 > **2026-10-31 owner amendment:** The active [browser product plan](docs/ACTIVE_BROWSER_PRODUCT_PLAN_2026-10-31.md) controls *future work ordering*. Desktop/mobile browsers only, ongoing parallel website + data development, no priority for audio/pronunciation or culture-as-differentiator, and separate `ENGINEERING_READY`/`LEARNING_READY`/`MONETIZATION_READY` gates. The historical §1–28 audit below remains evidence of the 2026-09-19 code/content state, not a feature freeze.
 
-**Baseline:** `dfb57c1bed0a6e2c0ff741282af573e5698a3591` (origin/main green 33711334755). **Public-safe reconciliation** vs `01_BLUEPRINT_ULTIMATE_WEBSITE_BATAK_TOBA_PLAY.md` §§1-28. **Claims reconciled** to actual repo state: 0 public linguistic items, licensing block, no human review.
+**Baseline:** `dfb57c1bed0a6e2c0ff741282af573e5698a3591` (origin/main green 33711334755). **Public-safe reconciliation** vs `01_BLUEPRINT_ULTIMATE_WEBSITE_BATAK_TOBA_PLAY.md` §§1-28. **Claims reconciled** to the current public state: no learner items are published; source-specific publication rights remain unverified.
 
 Status legend: `REALIZED_PRODUCTION` | `IMPLEMENTED_GATED` | `PARTIAL` | `BLOCKED_LICENSE` | `BLOCKED_EXTERNAL_OWNER` | `OPERATIONAL_NOT_YET_PROVEN` | `INTENTIONALLY_DISABLED` | `NOT_IMPLEMENTED` | `OBSOLETE_IMPLEMENTATION_NOTE`
 
 Production data truth (PUBLIC SAFE MODE):
-- Public words: 0, Public phrases: 0, Public sentences: 0, Published lessons: 0
-- Internal technical qualified: 591 words, 60 phrases, 80 sentences (source-evidence-v2, not published)
-- Draft lessons: 6 (angka, keluarga, sapaan, makanan, waktu, alam)
-- Human-reviewed: 0 (not a publication gate)
-- Threshold: 8 `minPoolItemsForPublication`
+- Public words, phrases, sentences, learning items, and lessons: 0
+- Public topic pools: 0; topic pages remain noindex
+- No source-specific publication rights have been verified in the public repository
+- HUMAN_REVIEWED: 0; automated checks never assert human review
+- ENGINEERING_READY is separate from DATA_READY, PUBLICATION_READY, LEARNING_READY, and MONETIZATION_READY
 
 ---
 
@@ -134,7 +134,7 @@ Safe DOM `dom.js`, untrusted data, external link `noopener`, no secrets, CSP `de
 ## §24 Ops
 - 24.1 Monthly review no-result/correction/problematic/publish/archive — **IMPLEMENTED_GATED** (tooling `check-site`, `data-quality-report`) + `BLOCKED_EXTERNAL_OWNER` (needs provider+license).
 - 24.2 Every release `verify:release`+clean build+Lighthouse+broken links+data report+SW version+privacy+ad check — **REALIZED**: `lighthouseCheck` script + manual checklist `docs/RELEASE_CHECKLIST.md`; rest REALIZED.
-- 24.3 Backup raw preserved, export, release tag, reproducible `git clone`+`build-learning-data.py` requires local DB `1.6GB` → `OPERATIONAL_NOT_YET_PROVEN` for external repro, `migration map` retained.
+- 24.3 External-source reproduction remains unproven because source-specific data and permissions are not part of the public repository; keep restricted material outside public builds.
 
 ## §25 Production readiness
 Literal criteria: core tests, no ambiguity, migration, **halaman tema benar-benar berisi materi**, data transparent, no ad placeholder, PWA safe, metadata, a11y 0, privacy parity, **domain final**, CI green — **PARTIAL**: domain unconfigured → strict Blueprint `PRODUCTION TECHNICAL READINESS = BLOCKED_EXTERNAL_OWNER`. Narrower `TECHNICAL ARTIFACT READINESS = REALIZED_PRODUCTION` (CI green, dist deterministic). AdSense readiness `BLOCKED_EXTERNAL_OWNER`.

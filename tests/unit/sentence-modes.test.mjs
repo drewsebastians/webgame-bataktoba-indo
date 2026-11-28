@@ -2,54 +2,50 @@ import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import { tokenizeLabel } from "../../assets/js/utils/normalize.js";
 
-// Sentence reorder / fill-blank capability — test-only fixtures, not production activation (beta-unreviewed 80 remain excluded)
-describe("sentence modes — reorder & fill-blank (fixture proof)", () => {
-  const reviewedSentences = [
-    { id: "sent-001", batak: "horas ma", indonesia: "salam lah", reviewStatus: "human-reviewed" },
-    { id: "sent-002", batak: "tabe mardongan", indonesia: "salam berteman", reviewStatus: "human-reviewed" },
+// State-machine fixtures use synthetic tokens; this does not assert that any real item was reviewed.
+describe("sentence modes — reorder & fill-blank (synthetic state proof)", () => {
+  const simulatedEligibleCases = [
+    { id: "sent-synthetic-001", batak: "SYNTHETIC_BT_A TOKEN_A", indonesia: "SYNTHETIC_ID_A TOKEN_A", reviewStatus: "human-reviewed", testOnly: true },
+    { id: "sent-synthetic-002", batak: "SYNTHETIC_BT_B TOKEN_B", indonesia: "SYNTHETIC_ID_B TOKEN_B", reviewStatus: "human-reviewed", testOnly: true },
   ];
-  const unreviewed = { id: "sent-999", batak: "beta", indonesia: "beta", reviewStatus: "beta-unreviewed" };
+  const syntheticUnreviewed = { id: "sent-synthetic-999", batak: "SYNTHETIC_BT_C TOKEN_C", indonesia: "SYNTHETIC_ID_C TOKEN_C", reviewStatus: "synthetic-test-only", testOnly: true };
 
-  it("reviewed eligibility gate", () => {
-    assert.equal(reviewedSentences.every((s) => s.reviewStatus === "human-reviewed"), true);
-    assert.equal(unreviewed.reviewStatus === "human-reviewed", false);
+  it("simulates the review-status eligibility gate without creating a reviewed content claim", () => {
+    assert.equal(simulatedEligibleCases.every((s) => s.testOnly && s.reviewStatus === "human-reviewed"), true);
+    assert.equal(syntheticUnreviewed.reviewStatus === "human-reviewed", false);
   });
 
   it("stable tokenization and reconstruction", () => {
-    for (const s of reviewedSentences) {
-      const tokens = tokenizeLabel(s.batak);
+    for (const sentence of simulatedEligibleCases) {
+      const tokens = tokenizeLabel(sentence.batak);
       assert.ok(tokens.length >= 2, "sentence must tokenize to >=2 tokens");
       const reconstructed = tokens.join(" ");
-      assert.equal(reconstructed, s.batak.normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase().split(" ").join(" "));
+      assert.equal(reconstructed, sentence.batak.normalize("NFC").replace(/\s+/g, " ").trim().toLowerCase().split(" ").join(" "));
     }
   });
 
-  it("reorder scoring deterministic", () => {
-    const tokens = tokenizeLabel("horas ma");
+  it("reorder scoring is deterministic", () => {
+    const tokens = tokenizeLabel("SYNTHETIC_BT_A TOKEN_A");
     const shuffled = [...tokens].sort();
     const isCorrect = (answer) => answer.join(" ") === tokens.join(" ");
     assert.equal(isCorrect(tokens), true);
     assert.equal(isCorrect(shuffled), shuffled.join(" ") === tokens.join(" "));
   });
 
-  it("fill-blank: one bounded blank, one intended answer", () => {
-    const sentence = "horas ma tondi";
+  it("fill-blank creates exactly one bounded blank", () => {
+    const sentence = "SYNTHETIC_BT_A TOKEN_A TOKEN_B";
     const tokens = tokenizeLabel(sentence);
     const blankIdx = 1;
-    const blanked = tokens.map((t, i) => (i === blankIdx ? "___" : t)).join(" ");
+    const blanked = tokens.map((token, index) => (index === blankIdx ? "___" : token)).join(" ");
     assert.equal(blanked.includes("___"), true);
-    assert.equal(blanked.split("___").length, 2); // exactly one blank
-    const intended = tokens[blankIdx];
-    assert.equal(intended, "ma");
-    // alternatives handled via normalize
-    assert.equal(intended.toLowerCase(), "ma");
+    assert.equal(blanked.split("___").length, 2);
+    assert.equal(tokens[blankIdx], "token_a");
   });
 
-  it("production beta sentences remain excluded", () => {
-    // Gating: only human-reviewed sentences may be used for reorder/fill-blank
-    const eligible = reviewedSentences.filter((s) => s.reviewStatus === "human-reviewed");
-    const prodBeta = [unreviewed].filter((s) => s.reviewStatus === "human-reviewed");
+  it("unreviewed synthetic content remains ineligible", () => {
+    const eligible = simulatedEligibleCases.filter((s) => s.reviewStatus === "human-reviewed");
+    const excluded = [syntheticUnreviewed].filter((s) => s.reviewStatus === "human-reviewed");
     assert.equal(eligible.length, 2);
-    assert.equal(prodBeta.length, 0);
+    assert.equal(excluded.length, 0);
   });
 });

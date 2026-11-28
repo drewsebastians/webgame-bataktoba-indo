@@ -1,23 +1,15 @@
-# Corpus Licensing Status — Batak Toba Play
+# Source Rights and Publication Status — Batak Toba Play
 
-**Current possession:**
-- `bible_batak_indo_v1.db` 16 MB (31k verses, Batak+Indo) — **UNKNOWN — REQUIRES LEGAL/OWNER CONFIRMATION** (likely Bible translation, copyrighted).
-- `bible_alignment_export_v1.db` 40KB export — same provenance.
-- `master_alignment_bible_only.db` 1.6GB — NOT FOUND locally.
-- `batak_alignment_canonical.sqlite` 1.69 GB (SHA 3a34a54ddbe2) — **DOWNLOADED** from upstream release `canonical-archive-2026-07-03` at `drewsebastians/batak-indo-alignment-engine`. Same provenance as above.
+## Current public state
 
-**Upstream alignment engine manifest:** `data/sources/alignment-engine-manifest.json` pins upstream `fb999a9`, `licenseStatus: REQUIRES_LEGAL_REVIEW`, `publicationAllowed: false`.
+No learner items or lessons are authorized for public release. The public source registry is empty; published learning pools and lesson arrays contain zero records; topic pages remain noindex.
 
-**Known owner:** Not documented in repo; `data/input/bible_batak_indo_v1.db:README.md` (if exists) should state publisher.
-- **License:** Unknown
-- **Commercial use:** Unknown → treat as **BLOCKED**
-- **Redistribution:** Unknown → **do not redistribute** bulk verses; only counts/provenance/hashes in artifacts (copyright-safe).
-- **Derived data:** `word-...` 591 derived pairs (canonical) are **corpus-derived**; attribution `batak_alignment_canonical.sqlite lexicon_pairs (btk->ind)` but not a license.
+## Rights and processing boundary
 
-**Required decision:** Owner confirmation of `approved use` + `redistribution` + `derivative` + `attribution` + `commercial` before claiming `SOURCE_ACCEPTANCE_POLICY: APPROVED_FOR_INGESTION`. Until then, status `REQUIRES_LEGAL_REVIEW`.
+No source-specific permission sufficient for public learner publication is verified in this public repository. Rights to process a source privately, retain derived records, redistribute metadata, publish derivative material, and use it commercially are separate questions and must be evaluated for each source.
 
-**Licensing hard gate enforced:** `tools/content-publish.mjs` and `tools/build-from-canonical.mjs` (unless `--internal`) block on `REQUIRES_LEGAL_REVIEW` / `publicationAllowed: false`.
+Do not access or process restricted source content until source-specific processing authority and approved restricted storage are verified. Do not transfer source content or source metadata into the public repository or site until publication of each is explicitly supported by verified permission.
 
-**Attribution obligations:** If approved, must cite `sourceRepository` + `sourceFiles` + `verse_key` provenance. Current metadata includes `sourceSha256: 3a34a54ddbe2`, `sourceFiles: ["batak_alignment_canonical.sqlite"]`.
+## Readiness
 
-**Do not infer permission.**
+Engineering checks can proceed independently. Source permission, provenance, evidence independence, conflict resolution, human review, and game eligibility must each be recorded before a public learning item is considered ready. Automated checks do not establish HUMAN_REVIEWED. The current empty state is intentional and remains fail-closed.

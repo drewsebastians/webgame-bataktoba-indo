@@ -144,9 +144,8 @@ describe("phrase integrity", () => {
     }
   });
 
-  it("phrase set stays empty while the corpus yields no genuine multi-token pairs", () => {
-    // Honest state: the Bible-only word-level corpus cannot produce real
-    // phrases yet. If this starts failing, new corpus data arrived - great.
+  it("phrase set remains empty until authorized items are available", () => {
+    // Keep the empty state until source-specific permission and publication gates pass.
     const phrases = loadPublished("phrase-pairs.json").items;
     assert.ok(Array.isArray(phrases));
   });

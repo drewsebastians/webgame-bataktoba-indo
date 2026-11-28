@@ -9,16 +9,16 @@ describe("correction workflow", () => {
     const url = new URL(
       buildCorrectionUrl({
         itemId: "word-ab12cd34ef",
-        batak: "panangko",
-        indonesia: "pencuri",
+        batak: "SYNTHETIC_BT_001",
+        indonesia: "SYNTHETIC_ID_001",
         pagePath: "/dictionary/",
       }),
     );
     assert.equal(url.origin + url.pathname, SITE_CONFIG.repositoryIssuesUrl);
     assert.match(url.searchParams.get("title"), /word-ab12cd34ef/);
     const body = url.searchParams.get("body");
-    assert.ok(body.includes("panangko"));
-    assert.ok(body.includes("pencuri"));
+    assert.ok(body.includes("SYNTHETIC_BT_001"));
+    assert.ok(body.includes("SYNTHETIC_ID_001"));
     assert.ok(body.includes("/dictionary/"));
     assert.equal(url.searchParams.get("labels"), "correction");
   });
@@ -27,15 +27,15 @@ describe("correction workflow", () => {
     const url = new URL(
       buildCorrectionUrl({
         itemId: "word-0000000001",
-        batak: `kata "&?=#/`,
-        indonesia: "arti\nmulti\nbaris",
+        batak: `SYNTHETIC_BT_002 "&?=#/`,
+        indonesia: "SYNTHETIC_ID_002\nSYNTHETIC_ID_003\nSYNTHETIC_ID_004",
         pagePath: "/dictionary/",
       }),
     );
     // URL parses -> encoding is intact; original values round-trip
     const body = url.searchParams.get("body");
-    assert.ok(body.includes('kata "&?=#/'));
-    assert.ok(body.includes("arti\nmulti\nbaris"));
+    assert.ok(body.includes('SYNTHETIC_BT_002 "&?=#/'));
+    assert.ok(body.includes("SYNTHETIC_ID_002\nSYNTHETIC_ID_003\nSYNTHETIC_ID_004"));
   });
 
   it("dataDir points at the published layer only", () => {

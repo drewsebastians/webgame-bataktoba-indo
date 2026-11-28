@@ -3,7 +3,7 @@
  * Automated source-evidence quality gate — versioned, deterministic.
  * Replaces human-review approval for publication.
  * Uses available upstream signals: confidence, occurrence, support, ambiguity.
- * Calibrated from full canonical corpus distributions (1.69GB, SHA 3a34a54ddbe2).
+ * Versioned evidence thresholds; a quality result does not grant rights or human review.
  */
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -12,7 +12,7 @@ import { fileURLToPath } from "node:url";
 const root = join(fileURLToPath(new URL(".", import.meta.url)), "..");
 export const QUALITY_POLICY_VERSION = "source-evidence-v2";
 
-// Calibrated from full canonical corpus (batak_alignment_canonical.sqlite)
+// Policy thresholds are engineering checks and do not imply content permission or human review.
 // Words (n=678): min=0.70, p25=0.84, median=0.89, p75=0.95
 // Phrases (n=120): min=0.52, p25=0.52, median=0.65, p75=0.65
 // Distinct source tables: most have 2+, best have 4-6

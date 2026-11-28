@@ -2,7 +2,7 @@
   "metadata": {
     "schemaVersion": 2,
     "generatedAt": "2026-09-02T07:30:00Z",
-    "sourceRepository": "https://github.com/drewsebastians/batak-indo-alignment-engine",
+    "sourceRepository": "",
     "sourceFiles": [],
     "sourceSha256": "",
     "counts": {
@@ -27,20 +27,28 @@
       "insufficientSentences": 0
     },
     "filtering": [
-      "Licensing: REQUIRES_LEGAL_REVIEW - publicationAllowed: false",
-      "Canonical corpus (batak_alignment_canonical.sqlite) not licensed for public redistribution",
-      "Internal qualified content available locally but blocked from public exposure"
+      "No learner items are published until source-specific permission and publication checks are verified."
     ],
     "editorialNotes": [
-      "Licensing: REQUIRES_LEGAL_REVIEW - publicationAllowed: false",
-      "No corpus-derived content published pending rights resolution",
-      "Internal qualified inventory exists locally for future authorized release"
+      "No learning content is currently authorized for public release."
     ],
     "qualityPolicyVersion": "source-evidence-v2",
     "qualityReport": {
-      "words": { "qualified": 0, "conflicted": 0, "insufficient": 0 },
-      "phrases": { "qualified": 0, "conflicted": 0, "insufficient": 0 },
-      "sentences": { "qualified": 0, "conflicted": 0, "insufficient": 0 }
+      "words": {
+        "qualified": 0,
+        "conflicted": 0,
+        "insufficient": 0
+      },
+      "phrases": {
+        "qualified": 0,
+        "conflicted": 0,
+        "insufficient": 0
+      },
+      "sentences": {
+        "qualified": 0,
+        "conflicted": 0,
+        "insufficient": 0
+      }
     }
   },
   "items": []

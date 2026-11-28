@@ -8,20 +8,18 @@
 
 ---
 
-## 1. Corpus Licensing Resolution
+## 1. Source Rights and Publication
 
 | Field | Value |
 |---|---|
-| **ACTION** | Confirm or obtain legal permission to publish derived Batak Toba–Indonesian word/phrase/sentence pairs from `bible_batak_indo_v1.db` / `batak_alignment_canonical.sqlite` |
-| **CURRENT STATUS** | `REQUIRES_LEGAL_REVIEW` — `publicationAllowed: false` (see `docs/CORPUS_LICENSING_STATUS.md`) |
-| **WHY NEEDED** | Current canonical corpus (1.69 GB, SHA 3a34a54ddbe2) contains 591 qualified words, 60 phrases, 80 sentences. All are blocked from public exposure without license clearance. |
-| **EXACT EVIDENCE REQUIRED** | Written confirmation from rights holder granting: (a) derivative work creation, (b) public redistribution, (c) commercial use (AdSense), (d) attribution requirements. |
-| **WHERE ENTERED** | `data/sources/alignment-engine-manifest.json` → update `licenseStatus` to `APPROVED_FOR_INGESTION` and `publicationAllowed: true` |
-| **NEXT AUTOMATION** | `npm run content:publish` (DB-independent) → publishes qualified items to `data/published/` → `npm run build:seo && npm run build && npm run verify:release` |
-| **SUCCESS VERIFICATION** | `data/published/word-pairs.json` shows >0 items; `npm run check` passes; homepage stats update from 0 |
-| **WHAT IT BLOCKS** | All public linguistic content, lessons, SEO topic indexability, AdSense substantive content requirement |
-
----
+| ACTION | Verify source-specific permission for processing, derivative use, public redistribution, commercial use, and attribution |
+| CURRENT STATUS | Unverified; no public learner items or lessons are released |
+| WHY NEEDED | Source access, processing, metadata retention, public transfer, and commercial reuse can have different permissions |
+| EXACT EVIDENCE REQUIRED | Written or otherwise authoritative permission for the intended uses, together with source provenance and approved storage |
+| WHERE ENTERED | Restricted source registry and rights record; public metadata is added only when its publication is authorized |
+| NEXT AUTOMATION | After gates pass: validate schema, provenance, independent evidence, conflicts, human review, and per-game eligibility before rebuilding |
+| SUCCESS VERIFICATION | Exact-head CI and artifact checks pass; public pools contain only authorized records; live response is checked separately |
+| WHAT IT BLOCKS | Any learner-content or source-metadata publication whose rights and quality gates are unresolved |
 
 ## 2. Custom Domain (Optional)
 

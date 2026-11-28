@@ -12,4 +12,4 @@
 
 No account fabricated; steps executable only after domain/DNS external action.
 
-**Public-safe mode:** Current sitemap has 15 static URLs and 0 linguistic lessons, consistent with `publicationAllowed: false`. No human review step in publication pipeline.
+**Public-safe mode:** Current sitemap has 15 static URLs and 0 linguistic lessons, consistent with `publicationAllowed: false`. No public item is marked HUMAN_REVIEWED without documented human inspection.

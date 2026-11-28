@@ -28,7 +28,7 @@ function buildPool(count = 40, { prefixB = "b", prefixI = "i" } = {}) {
       indonesia: `${prefixI}${index}`,
       indonesianAlternatives: [],
       batakAlternatives: [],
-      reviewStatus: "corpus-derived",
+      reviewStatus: "synthetic-test-only",
       quality: "high confidence",
     });
   }
@@ -51,8 +51,8 @@ describe("makeQuestion", () => {
   it("option labels are unique after normalization", () => {
     // includes tricky near-duplicates that only differ by case/spacing
     const pool = buildPool(12);
-    pool[5].indonesia = "Matahari";
-    pool.push({ ...pool[6], id: "word-dup-case", indonesia: "matahari" });
+    pool[5].indonesia = "SYNTHETIC_ID_DUPLICATE";
+    pool.push({ ...pool[6], id: "word-dup-case", indonesia: "synthetic_id_duplicate" });
     for (let seed = 0; seed < 50; seed += 1) {
       const random = mulberry32(100 + seed);
       const item = pool[Math.floor(random() * pool.length)];
@@ -88,17 +88,17 @@ describe("makeQuestion", () => {
 
   it("returns null instead of an ambiguous question when every distractor collides", () => {
     const pool = [
-      { id: "w1", batak: "sama", indonesia: "sama", reviewStatus: "corpus-derived" },
-      { id: "w2", batak: "beda", indonesia: "beda", reviewStatus: "corpus-derived" },
+      { id: "w1", batak: "SYNTHETIC_BT_SAME", indonesia: "SYNTHETIC_ID_SAME", reviewStatus: "synthetic-test-only" },
+      { id: "w2", batak: "SYNTHETIC_BT_OTHER", indonesia: "SYNTHETIC_ID_OTHER", reviewStatus: "synthetic-test-only" },
     ];
     // asking from indonesia side: distractor candidates collide on batak? no -
     // force collision by making both sides identical except ids.
     const colliding = [
-      { id: "c1", batak: "halak", indonesia: "orang", reviewStatus: "corpus-derived" },
-      { id: "c2", batak: "halak", indonesia: "manusia", reviewStatus: "corpus-derived" },
+      { id: "c1", batak: "SYNTHETIC_BT_COLLISION", indonesia: "SYNTHETIC_ID_COLLISION_A", reviewStatus: "synthetic-test-only" },
+      { id: "c2", batak: "synthetic_bt_collision", indonesia: "SYNTHETIC_ID_COLLISION_B", reviewStatus: "synthetic-test-only" },
     ];
     // c1 asked from batak: other candidate's indonesia differs -> usable.
-    // c2 asked with to=batak: distractor label 'halak' == answer label.
+    // c2 asked with to=batak: distractor label equals the synthetic answer label.
     const question = makeQuestion(colliding[1], colliding, { from: "indonesia", to: "batak" });
     assert.equal(question, null);
   });
