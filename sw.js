@@ -3,11 +3,12 @@
  *   - navigations (HTML): network-first, cache fallback, offline.html last resort
  *   - /assets/* + /data/published/*: stale-while-revalidate
  *   - everything else (incl. future ads/analytics hosts): network only
- * Old caches are deleted on activation. Bump CACHE_VERSION on every deploy
- * that changes precached content.
+ * This application's old caches are deleted on activation. Bump CACHE_VERSION
+ * whenever the offline shell or caching behavior changes.
  */
 
-const CACHE_VERSION = "btp-v2";
+const APP_CACHE_PREFIX = "btp-";
+const CACHE_VERSION = "btp-v3";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 
@@ -27,7 +28,11 @@ self.addEventListener("activate", (event) => {
     caches
       .keys()
       .then((keys) =>
-        Promise.all(keys.filter((key) => !key.startsWith(CACHE_VERSION)).map((key) => caches.delete(key))),
+        Promise.all(
+          keys
+            .filter((key) => key.startsWith(APP_CACHE_PREFIX) && key !== SHELL_CACHE && key !== RUNTIME_CACHE)
+            .map((key) => caches.delete(key)),
+        ),
       )
       .then(() => self.clients.claim()),
   );
@@ -35,9 +40,10 @@ self.addEventListener("activate", (event) => {
 
 function isRuntimeCacheable(url) {
   return (
-    url.pathname.startsWith("/assets/") ||
-    url.pathname.startsWith("/data/published/") ||
-    url.pathname.endsWith(".webmanifest")
+    url.search === "" &&
+    (url.pathname.startsWith("/assets/") ||
+      url.pathname.startsWith("/data/published/") ||
+      url.pathname.endsWith(".webmanifest"))
   );
 }
 
