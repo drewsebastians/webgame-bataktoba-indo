@@ -1,25 +1,13 @@
 # Source Acceptance Policy — Batak Toba Play
 
-Every future source requires in `data/sources/source-registry.json`:
+Every proposed source must have a source-specific record in the approved restricted registry before processing. Public-facing source metadata may be added only when publication of that metadata is itself authorized.
 
-- `sourceId` (kebab, e.g., `kbbi-batak-toba-2024`)
-- `name`, `owner/publisher`, `url` or bibliographic ref
-- `license` (SPDX), `licenseStatus` (`APPROVED_FOR_INGESTION` | `APPROVED_METADATA_ONLY` | `REQUIRES_PERMISSION` | `REQUIRES_LEGAL_REVIEW` | `REJECTED`)
-- `retrievalDate` (ISO), `language` (`bbc`), `dialectScope`
-- `format` (raw `pdf/db/csv/json` + staging `json`), `allowedReuse` (`verbatim`/`derivative`), `redistribution`, `attribution`, `commercialUse`, `knownLimitations`, `checksum` (`sha256`), `version`
+Required fields include a stable source identifier, owner or publisher, source reference, retrieval date, language and dialect scope, version, provenance, permitted processing, redistribution and commercial-use terms, attribution, known limitations, and a checksum where storage policy permits it. Missing permission is recorded as unverified and blocks processing or publication as applicable.
 
-No source enters `tools/build-from-canonical.mjs` ingestion without `APPROVED_FOR_INGESTION`. `REQUIRES_LEGAL_REVIEW` blocks preview. `REJECTED` never ingested.
+## Publication gates
 
-## Governance: source-evidence-qualified (v2)
+A learner item may be published only when its source-specific rights permit the intended processing and public reuse; provenance and independent evidence are recorded; conflicts and quality checks pass; item meaning and topic are disambiguated; and eligibility is established for each game.
 
-Publication lifecycle: `raw` → `candidate` → `source-evidence-qualified` → `published`
+Automated quality checks are engineering evidence only. They do not prove source permission, human review, linguistic correctness, or publication eligibility. HUMAN_REVIEWED may be asserted only with a recorded human inspection.
 
-No human review stage exists. Qualification is fully automated via `tools/quality-gate.mjs` with tier-based thresholds calibrated from the full canonical corpus (1.69GB, SHA 3a34a54ddbe2):
-
-- **Words**: high_confidence (silver ≥0.85) auto-qualify; medium_confidence (bronze/review ≥0.70) qualify with min 2 distinct source tables
-- **Phrases**: high_confidence ≥0.75; medium_confidence ≥0.60; must have ≥2 tokens per side
-- **Sentences**: high_confidence ≥0.70; medium_confidence ≥0.55; min 5 cooccurrence
-
-Conflict detection: competing translations within 0.15 margin (words) / 0.20 (phrases) → `source-evidence-conflicted` (not blocked, tracked).
-
-Licensing hard gate: `REQUIRES_LEGAL_REVIEW` / `publicationAllowed: false` blocks `content:publish` and `build-from-canonical` (unless `--internal`).
+The public pools remain empty while any required gate is unresolved. Private or restricted records and metadata stay in their approved private location.

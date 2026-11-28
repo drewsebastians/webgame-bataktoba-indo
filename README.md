@@ -9,12 +9,12 @@ Statis penuh: tanpa login, tanpa backend, tanpa API berbayar. Progress tersimpan
 
 ## Parallel delivery and source contract
 
-The webgame has a [current browser product plan](docs/ACTIVE_BROWSER_PRODUCT_PLAN_2026-10-31.md) and a [cross-repository source-field handoff](docs/UPSTREAM_WEBGAME_DATA_HANDOFF.md). Engineering of responsive desktop/mobile browser learning, game logic, progress, offline/PWA and synthetic fixture tests continues while private data research runs in parallel. The private `batak-indo-alignment-engine` is **not** a public content feed; never export its noncommercial/private dataset into this public repository without separate source rights and an explicit change in its project scope. Audio, pronunciation, culture as a strategic differentiator and native mobile apps are not current roadmap priorities.
+The webgame has a [current browser product plan](docs/ACTIVE_BROWSER_PRODUCT_PLAN_2026-10-31.md) and a [restricted-data interface boundary](docs/UPSTREAM_WEBGAME_DATA_HANDOFF.md). Responsive desktop/mobile browser learning, game flow, progress, offline/PWA, accessibility, and isolated synthetic tests continue while source discovery proceeds separately. Restricted data and source-specific metadata are not public content feeds; do not copy them into this repository without verified publication permission. Audio, pronunciation, culture as a strategic differentiator, and native mobile apps are not current roadmap priorities.
 
 ## Product purpose
 - Membuktikan dulu bahwa pengalaman belajar 5–10 menit nyaman dipakai di HP sebelum corpus diperbesar.
-- Menyediakan jalur belajar yang jujur: setiap entri menampilkan status `source-evidence-qualified` / `evidence-insufficient` / `source-blocked` (otomatis via `tools/quality-gate.mjs` `source-evidence-v2`), bukan verifikasi manusia.
-- Menjadi fondasi editorial: pipeline `raw → candidate → source-evidence-qualified → publication-eligible → published` dengan hanya `data/published` yang dibaca website. Tidak ada `human-reviewed` sebagai prasyarat publikasi (governance 2026-09-01).
+- Menyediakan jalur belajar yang jujur: status otomatis seperti source-evidence-qualified, evidence-insufficient, dan source-blocked tidak menyatakan HUMAN_REVIEWED.
+- Hanya lapisan data yang berstatus published dibaca website. HUMAN_REVIEWED dicatat setelah pemeriksaan manusia yang terdokumentasi; pemeriksaan otomatis tidak membuat status tersebut.
 
 ## Practice modes
 | Mode | Deskripsi |
@@ -61,31 +61,13 @@ Halaman tipis tetap jujur: menampilkan materi nyata + banner `menunggu bukti sum
 
 Homepage menampilkan copy jujur: `learn/keluarga/` dan `learn/sapaan/` diakui belum terbit, tidak mengeclaim 0 pelajaran sebagai tersedia.
 
-## Editorial pipeline
-```
-batak-indo-alignment-engine (1.6 GB DB historis, tidak di CI untuk incremental)
-  data/input/bible_batak_indo_v1.db
-  data/processed/master_alignment_bible_only.db (hanya untuk content:rebuild-full)
-        │
-        ▼ (historis)
-tools/build-learning-data.py  (Python, butuh master DB) — via npm run content:rebuild-full
+## Data and publication gates
 
-Normal incremental (tanpa master DB, yang dipakai sehari-hari):
-  data/sources/staging/*.json (external source, license gate) ─┐
-         ▼                                                    │
-  npm run content:publish  (Node, DB-independent: validasi → recompute topics/lessons → quality report)
-         ▼
-  data/published/  hanya yang lolos aturan publikasi (satu-satunya dibaca website)
-        • learning-items.json
-        • word-pairs.json (0 public, 591 internal qualified)
-        • phrase-pairs.json (0 public, 60 internal qualified)
-        • sample-sentences.json (0 public, 80 internal qualified)
-        • lessons.json (0 published / 6 draft, threshold 8)
-        • topics.json (registry public-safe)
-        data/reports/data-quality-report.json
-        data/migration/id-map.json
-```
-Confidence = sinyal statistik co-occurrence, bukan jaminan linguistik. Semua word `source-evidence-qualified` via gate otomatis `source-evidence-v2` (`quality-gate.mjs`), bukan verifikasi manusia. Status publik jujur: `source-evidence-qualified` ≠ `human verified`.
+The public learner pools and published lessons are empty. The files in data/published contain schemas and empty lists, not unpublished source material. The public source registry contains no source records.
+
+A source may enter the public build only after source-specific processing and publication rights are verified, provenance and evidence are recorded, conflicts and quality are checked, and game eligibility is established. HUMAN_REVIEWED is set only after documented human inspection; automated checks do not create that status.
+
+Private or restricted source data and metadata stay in their approved private location. Public engineering, synthetic browser fixtures, accessibility, PWA, and game-flow work can continue independently while source discovery proceeds. The public build remains fail-closed for learner content.
 
 ## Build, verify, tests
 ```bash
@@ -201,11 +183,9 @@ tools/review-*.mjs + source-*.mjs + content-publish.mjs  human-review & source p
 tests/{unit,data,browser}  193 unit/data + 33 browser (playwright + axe, future-transition, source-expansion)
 ```
 
-## External blockers (tetap, tanpa human review)
-- Lisensi corpus (`bible_batak_indo_v1.db` `REQUIRES_LEGAL_REVIEW` per `docs/CORPUS_LICENSING_STATUS.md` — `publicationAllowed false`)
-- Audio licensing/recording (listening mode deferred, butuh file+license+transcript)
-- Custom domain/DNS, Search Console, Cloudflare hostname verification
-- AdSense Publisher ID, ads.txt asli, CMP tersertifikasi bila wajib
-- 6 draft lessons masih `evidence-insufficient` (butuh `source-evidence-qualified` 8, saat ini `angka` 5/8)
+## Readiness
 
-Semua repository-solvable task ditutup. `Human review` **bukan lagi blocker** (governance 2026-09-01). Sisa blocker adalah lisensi/domain/AdSense/audio atau `insufficient evidence` (otomatis, bukan manual).
+- ENGINEERING_READY is tracked separately from content readiness.
+- DATA_READY, PUBLICATION_READY, and LEARNING_READY remain blocked until their source-specific evidence and review gates pass.
+- MONETIZATION_READY remains deferred; no substantive learning content is published.
+- Audio, pronunciation, and culture-related enhancements are not required for current engineering work.

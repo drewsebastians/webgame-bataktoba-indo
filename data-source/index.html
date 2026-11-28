@@ -52,11 +52,14 @@
         <p class="eyebrow">Data source</p>
         <h1>Sumber data</h1>
       </section>
-      <p>Website ini memakai subset statis yang dibuat dari repo corpus <a href="https://github.com/drewsebastians/batak-indo-alignment-engine">batak-indo-alignment-engine</a>.</p>
-      <p>Subset awal dibuat dari database alignment lokal Phase 2. Kandidat kata berasal dari hasil co-occurrence Batak Toba - Indonesia dengan label high/medium confidence. Kalimat pendek berasal dari parallel corpus lokal dan ditandai beta.</p>
-      <p>Karena corpus bisa mengandung sumber khusus seperti teks Alkitab, website ini membatasi kalimat panjang dan lebih memprioritaskan pasangan kata pendek untuk game. Dataset frasa saat ini sengaja kosong: pipeline menolak "frasa" satu kata, dan corpus word-level belum menghasilkan pasangan multi-token asli. Review lisensi tetap perlu dilakukan sebelum memperbesar corpus publik.</p>
-      <p>Kalimat pendek yang berasal dari database <code>bible_batak_indo_v1.db</code> diberi penanda <code>beta-unreviewed</code>. Artinya, item tersebut dipakai sebagai latihan eksplorasi, belum selesai direview lisensinya, dan tidak direpresentasikan sebagai teks final, otoritatif, atau edisi rujukan.</p>
-      <p>File data static yang dipakai website berada di lapisan <code>data/published/</code>: <a href="../data/published/word-pairs.json">word-pairs.json</a>, <a href="../data/published/phrase-pairs.json">phrase-pairs.json</a>, <a href="../data/published/sample-sentences.json">sample-sentences.json</a>, dan <a href="../data/published/learning-items.json">learning-items.json</a>. Setiap build menghasilkan laporan kualitas dan peta migrasi ID; hanya item dengan status terpublikasi yang dibaca website.</p>
+      <p>Belum ada materi pembelajaran yang disetujui untuk dipublikasikan. Kumpulan kata, frasa, kalimat, dan lesson publik tetap kosong sampai izin sumber dan pemeriksaan publikasi yang diperlukan telah diverifikasi.</p>
+      <ul>
+        <li>Materi belajar publik: 0 item.</li>
+        <li>Lesson terbit: 0; halaman topik tetap berstatus noindex.</li>
+        <li>Registry ini tidak menampilkan identitas atau metadata sumber yang belum disetujui untuk publikasi.</li>
+      </ul>
+      <p>Sebelum suatu materi ditampilkan, proyek memerlukan izin pemrosesan dan publikasi yang spesifik untuk sumbernya, provenance yang dapat ditelusuri, pemeriksaan kualitas dan konflik, serta pemeriksaan manusia yang terdokumentasi bila status HUMAN_REVIEWED digunakan. Pemeriksaan otomatis saja tidak menghasilkan status HUMAN_REVIEWED.</p>
+      <p>Halaman ini menjelaskan kebijakan ketersediaan. Berkas di data/published hanya berisi skema dan daftar kosong saat ini; materi dari lokasi privat atau terbatas tidak disalin ke repositori atau artefak situs tanpa izin publikasi yang terverifikasi.</p>
     </main>
     <footer class="site-footer"><div class="footer-inner"><span>Data kecil dulu agar kualitas pengalaman bisa diuji.</span><div class="footer-links"><a href="../methodology/">Methodology</a><a href="../games/">Games</a><a href="../contact/">Contact</a><a href="../privacy/">Privacy</a>
           <a href="../contributors/">Contributors</a></div></div></footer>

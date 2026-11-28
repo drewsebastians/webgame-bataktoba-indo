@@ -1,3 +1,5 @@
+> Historical snapshot, not the current tree. See the 2026-11-28 audit for current public artifacts and remediation. This record preserves prior findings; no history rewrite or old deployment purge is implied.
+
 # Public repository data exposure audit — corrected 2026-11-10
 
 ## Finding

@@ -4,7 +4,7 @@
 
 **Status:** Mode blocked `BLOCKED_EXTERNAL` per Blueprint §10.11 (no synthetic).
 
-## Future metadata (when audio exists)
+## Non-publishable metadata sketch (no audio is currently authorized)
 ```json
 {
   "audioId": "audio-word-f31f...",
@@ -12,15 +12,15 @@
   "lessonId": "lesson-angka",
   "file": "assets/audio/word-f31f.mp3",
   "speaker": "Nama",
-  "reviewer": "Nama",
+  "reviewer": null,
   "language": "bbc",
   "license": "CC-BY-4.0",
   "attribution": "© Speaker",
   "recordedAt": "2026-08-30T00:00:00Z",
-  "reviewedAt": "2026-08-30T00:00:00Z",
-  "reviewStatus": "human-reviewed",
+  "reviewedAt": null,
+  "reviewStatus": "PENDING_HUMAN_REVIEW",
   "durationSec": 1.2,
-  "transcript": "panangko"
+  "transcript": "TRANSCRIPT_TEXT_WITH_PUBLICATION_PERMISSION"
 }
 ```
 

@@ -15,6 +15,7 @@ const FORBIDDEN = [
   "data/candidates",
   "data/legacy",
   "data/reviewed",
+  "data/sources",
   "content",
   "tests",
   "tools",

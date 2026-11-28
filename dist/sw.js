@@ -8,7 +8,7 @@
  */
 
 const APP_CACHE_PREFIX = "btp-";
-const CACHE_VERSION = "btp-f7173a080e3d";
+const CACHE_VERSION = "btp-e3c9c87cf51f";
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 

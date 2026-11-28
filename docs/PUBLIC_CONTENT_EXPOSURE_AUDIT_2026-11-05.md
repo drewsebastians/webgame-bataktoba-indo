@@ -1,3 +1,5 @@
+> Historical snapshot. This report documents prior public Git objects and aggregate file metadata; it does not represent the current tree. See [the 2026-11-28 current-tree audit](PUBLIC_REPOSITORY_DATA_EXPOSURE_AUDIT_2026-11-28.md). No history rewrite or old-deployment purge is implied.
+
 # Public content exposure audit — 2026-11-05
 
 ## Scope and method

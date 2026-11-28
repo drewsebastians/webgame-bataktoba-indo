@@ -32,14 +32,14 @@ describe("boundedLevenshtein", () => {
 describe("checkTypedAnswer", () => {
   const item = {
     id: "word-0000000001",
-    batak: "panangko",
-    indonesia: "pencuri",
-    indonesianAlternatives: ["maling"],
+    batak: "SYNTHETIC_BT_001",
+    indonesia: "SYNTHETIC_ID_001",
+    indonesianAlternatives: ["SYNTHETIC_ID_ALT_001"],
     batakAlternatives: [],
   };
 
   it("accepts exact normalized answers", () => {
-    for (const input of ["pencuri", "  PENCURI  ", "pencuri\n"]) {
+    for (const input of ["SYNTHETIC_ID_001", "  SYNTHETIC_ID_001  ", "SYNTHETIC_ID_001\n"]) {
       const result = checkTypedAnswer(input, item);
       assert.equal(result.correct, true);
       assert.equal(result.fuzzy, false);
@@ -47,23 +47,24 @@ describe("checkTypedAnswer", () => {
   });
 
   it("accepts recorded alternatives as exact matches", () => {
-    assert.equal(checkTypedAnswer("Maling", item).correct, true);
+    assert.equal(checkTypedAnswer("SYNTHETIC_ID_ALT_001", item).correct, true);
   });
 
   it("allows limited transparent typo tolerance", () => {
-    const oneOff = checkTypedAnswer("pencuru", item); // len>=5 -> tolerance 1
+    const oneOff = checkTypedAnswer("SYNTHETIC_ID_00X", item); // len>=5 -> tolerance 1
     assert.equal(oneOff.correct, true);
     assert.equal(oneOff.fuzzy, true);
 
     // long words get tolerance 2
-    const long = { ...item, indonesia: "bertanggungjawab" };
-    assert.equal(checkTypedAnswer("bertanggungjawab", long).correct, true);
+    const longAnswer = "SYNTHETIC_ID_LONG_001";
+    const long = { ...item, indonesia: longAnswer };
+    assert.equal(checkTypedAnswer(longAnswer, long).correct, true);
   });
 
   it("rejects unrecorded synonyms and wrong answers", () => {
-    assert.equal(checkTypedAnswer("penjahat", item).correct, false);
+    assert.equal(checkTypedAnswer("SYNTHETIC_WRONG_001", item).correct, false);
     // two substitutions on a 7-char word exceeds tolerance 1
-    assert.equal(checkTypedAnswer("pxnclri", item).correct, false);
+    assert.equal(checkTypedAnswer("SYNTHETIC_WRONG_002", item).correct, false);
   });
 
   it("never invents synonyms: empty input fails", () => {

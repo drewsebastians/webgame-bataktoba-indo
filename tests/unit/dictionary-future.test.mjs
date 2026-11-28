@@ -4,18 +4,18 @@ import assert from "node:assert/strict";
 describe("dictionary future fields readiness (fixtures only)", () => {
   const fixtureWithFuture = {
     id: "word-test",
-    batak: "horas",
-    indonesia: "salam",
+    batak: "SYNTHETIC_BT_001",
+    indonesia: "SYNTHETIC_ID_001",
     difficulty: 1,
-    usageNote: "dipakai untuk sapaan",
-    example: { batak: "horas ma", indonesia: "salam lah" },
-    source: "human-reviewed",
-    reviewStatus: "human-reviewed",
+    usageNote: "SYNTHETIC_NOTE_001",
+    example: { batak: "SYNTHETIC_BT_002 TOKEN", indonesia: "SYNTHETIC_ID_002 TOKEN" },
+    source: "synthetic-test-only",
+    reviewStatus: "synthetic-test-only",
   };
   const prodItem = {
     id: "word-real",
-    batak: "panangko",
-    indonesia: "pencuri",
+    batak: "SYNTHETIC_BT_003",
+    indonesia: "SYNTHETIC_ID_003",
     difficulty: null,
     usageNote: "",
     example: null,
@@ -39,7 +39,7 @@ describe("dictionary future fields readiness (fixtures only)", () => {
   it("bounded fuzzy does not mislead", () => {
     // Simple check: fuzzy should not match distant strings
     const query = "xyznope";
-    const label = "panangko";
+    const label = "SYNTHETIC_BT_003";
     assert.equal(label.includes(query), false);
   });
 });

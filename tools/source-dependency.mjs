@@ -3,7 +3,11 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 const root = join(fileURLToPath(new URL("../", import.meta.url)));
-const sourceId = process.argv[2] || "bible-batak-indo-v1";
+const sourceId = process.argv[2];
+if (!sourceId) {
+  console.error("Usage: node tools/source-dependency.mjs <authorized-source-id>");
+  process.exit(2);
+}
 const words = JSON.parse(readFileSync(join(root, "data/published/word-pairs.json"), "utf8")).items;
 const topics = JSON.parse(readFileSync(join(root, "data/published/topics.json"), "utf8")).topics;
 const lessons = JSON.parse(readFileSync(join(root, "data/published/lessons.json"), "utf8"));
