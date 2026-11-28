@@ -1,36 +1,35 @@
 # Batak Toba Play — Status
 
-## Latest checkpoint — 2026-11-28
+## Latest verified checkpoint — 2026-11-28
 
-- Public repository main before this cleanup: 9948b2047980a7e6516739001efac101ecc9039c; tree f529d2ab8e17d5bba87382e3949f2dcca0b3ae4e.
-- PR #245 merged at 9948b2047980a7e6516739001efac101ecc9039c. It scopes service-worker cache cleanup to this app's cache prefix and skips query-bearing published-data URLs.
-- Exact-head Verify run #46167485559 passed. Its job included unit, build, smoke, browser, axe, Lighthouse, artifact upload, and dist-drift checks.
-- Cloudflare reported a successful provider build for the PR head. That is provider build evidence; direct live response identity remains NOT_VERIFIED.
-- Current change removes unnecessary source-specific metadata and examples from the public tree, keeps the public source registry empty, and adds publication-boundary regression tests. Exact-head CI is pending.
+- Public main: 330733209f615bb85c9212d6e6b2d09a1aab8569; tree 9825ba6ada88e98573c5a478af2fef763bcf4804.
+- PR #246 merged from expected head f051c1046d34556c7558124b16424600e876ec37. Exact-head Verify #46170121251 and post-main Verify #46170589288 both succeeded.
+- Exact-head CI passed the full verification workflow, including unit, browser, accessibility, Lighthouse, artifact, and committed-dist checks. Local checks also passed: 252/252 unit tests, site/governance checks, performance budget, smoke test, build, and post-commit dist drift.
+- Cloudflare reported a successful provider build for PR head f051c104 (build a34db7f9-8954-4ef8-a4b0-3b51781b1a39). This is provider-build evidence for that PR head; production live response identity remains NOT_VERIFIED.
+- Direct live readback could not be completed with the available page reader/browser. The browser navigation failed and the subsequent observation was blocked by the browser URL policy; no live page content was verified.
 
 ## Public content state
 
-- Published word, phrase, sentence, learning-item, and lesson arrays: 0.
+- Published words, phrases, sentences, learning items, and lessons: 0.
 - Topic pools: 0; topic pages remain noindex.
-- The public source registry is empty.
-- No restricted source records or metadata are included in this checkpoint.
+- Public source registry: empty.
+- No restricted source records or metadata are included in the current public tree.
 
 ## Readiness
 
-- ENGINEERING_READY: pending verification of the current cleanup change.
+- ENGINEERING_READY: YES for the merged code and verified CI artifact.
 - DATA_READY: NO.
 - PUBLICATION_READY: NO.
 - LEARNING_READY: NO.
-- MONETIZATION_READY: deferred.
+- MONETIZATION_READY: DEFERRED.
 
 ## Historical exposure
 
-Earlier public-repository audits document content in historical Git objects and successful earlier deployments. This checkpoint does not rewrite history, delete refs, or claim old deployments and caches were purged. Direct live readback remains NOT_VERIFIED.
+The current-tree cleanup does not rewrite Git history, delete old refs, or claim that earlier deployments and cached artifacts were purged. Direct live artifact identity remains NOT_VERIFIED.
 
 ## Resume
 
-1. Run the targeted publication-boundary tests, full unit suite, build, smoke, browser, accessibility, Lighthouse, and dist-drift checks.
-2. Open a PR from the verified main SHA; merge only after exact-head CI passes.
-3. Verify the post-main workflow and provider build. Attempt direct live response readback and record it separately.
-4. Continue responsive browser UX, lesson/game flow, accessibility, privacy/security, performance, and PWA work independently of source readiness.
-5. Keep source discovery and restricted metadata in the approved private workflow; transfer nothing without verified publication permission.
+1. Continue responsive desktop/mobile browser flows, lesson/game experience, accessibility, privacy/security, performance, and PWA/offline improvements using isolated synthetic fixtures.
+2. Keep the public dataset empty and topic pages noindex until rights, quality, provenance, and learning gates pass.
+3. Continue data discovery only in the approved private workflow; transfer nothing without verified publication permission.
+4. Revisit direct live response verification only through a supported readback method; do not infer it from a build result.
