@@ -11,10 +11,12 @@
 
 ## Latest verified checkpoint — 2026-11-28
 
-- Public `main`: `792cd7b1fe760eadf3e87a2c0786c7f9dc3b2d44`; tree `91fa21429840cd37d3259db7b2fe69aa0e3b4f61`.
-- PR #248 added accessible names for game setup groups and a browser regression for group names, control counts, and the 320 px layout. Exact-head Verify #46172607135 and post-main Verify #46173168475 passed.
-- Cloudflare reported a successful provider build for commit `3cb9fe8e`, build `c32f80ff-7306-40b6-b1bf-1634d12cb091`. Production live response identity remains NOT_VERIFIED.
-- The public learning pools, lessons, and source registry remain empty; topic pages remain noindex.
+- Public main: dbcda2426cb90b520d5c2f7f233e5075fe19076a; tree f59a5b7bb4dfbba6e10f0ac0bb2fd2d9224a8715.
+- PR #248 merged accessible names for the game mode/session-size groups and a browser regression at 320 px. PR #249 recorded the checkpoint. Exact-head Verify #46173685552 and current-main Verify #46174597161 passed.
+- Current-main CI ran 100 Playwright browser tests, build and drift checks, accessibility checks, and 12 Lighthouse mobile/desktop profiles. Lighthouse performance scored 97–100; accessibility scored 100.
+- A2 responsive/browser-session acceptance and A3 accessibility/privacy-security/performance/PWA acceptance passed for the current tested scope. Synthetic flows cover lesson → quiz → mistake review → spaced repetition → dictionary, flashcards, keyboard/touch controls, 320/640 px layouts, offline fallback and fixture isolation.
+- Cloudflare reported a successful provider build for PR #249 head bb10060d, build 1d0db140-91ee-4882-9539-d922cfd88ceb. Direct production response identity remains NOT_VERIFIED.
+- Public learning pools and lessons remain empty, the public source registry is empty, and topic routes remain noindex. Issue #2 is closed and no open PRs were present at refresh.
 
 ## P0 — Current-tree privacy boundary
 
@@ -22,7 +24,7 @@ PR #246 removed unnecessary source-specific metadata and linguistic examples fro
 
 ## P0 — Browser engineering
 
-Continue responsive desktop/mobile UX, lesson and quiz flow, flashcards, dictionary, mistake review, spaced repetition, 5–10 minute sessions, accessibility, performance, privacy/security, and PWA/offline behavior. PR #248 improves accessible naming in game setup. Use isolated synthetic fixtures and keep test markers out of production assets. Preserve fail-closed schema, alternatives, sense, topic, provenance, and per-game eligibility checks.
+Current A2 responsive/session and A3 accessibility/privacy-security/performance/PWA acceptance passed on current main. Keep the 5–10 minute lesson/quiz/review/dictionary flows, flashcards, keyboard/touch controls, offline paths, and synthetic-fixture isolation covered in CI. Preserve the fail-closed adapter checks for schema, alternatives, sense, topic, provenance, and per-game eligibility; keep test markers out of production assets.
 
 ## P1 — Private data work
 
