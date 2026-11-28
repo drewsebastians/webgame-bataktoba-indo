@@ -1,6 +1,3 @@
-Warning: truncated output (original token count: 16216)
-Total output lines: 1465
-
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import {
@@ -711,7 +708,33 @@ test("320px touch due flashcard review remains within the viewport", async ({ pa
     topics: [
       { ...SYNTHETIC_TOPICS.topics[0], itemIds: itemIds.slice(0, splitAt), poolItems: splitAt },
       {
-        ...SYNTHETIC_TOPICS.topics[…216 tokens truncated… false,
+        ...SYNTHETIC_TOPICS.topics[0],
+        slug: "keluarga",
+        title: "Synthetic Fixture Family Topic",
+        itemIds: itemIds.slice(splitAt),
+        poolItems: itemIds.length - splitAt,
+      },
+    ],
+  };
+  await installSyntheticContentRoutes(page, {
+    "word-pairs.json": { schemaVersion: 1, items: themedItems },
+    "topics.json": topics,
+  });
+  await page.setViewportSize({ width: 320, height: 720 });
+  const dueItems = SYNTHETIC_WEBGAME_ITEMS.slice(0, 2);
+  await page.addInitScript(({ itemIds }) => {
+    const yesterday = Date.now() - 24 * 60 * 60 * 1000;
+    const items = Object.fromEntries(itemIds.map((itemId) => [itemId, {
+      seen: 1,
+      correctCount: 0,
+      incorrectCount: 1,
+      consecutiveCorrect: 0,
+      lastResult: "incorrect",
+      lastReviewedAt: yesterday,
+      nextReviewAt: yesterday,
+      reviewStage: 0,
+      bucket: "review",
+      saved: false,
       difficult: false,
     }]));
     localStorage.setItem("batakTobaPlay.progress.v2", JSON.stringify({
