@@ -80,7 +80,13 @@ walk(root, (path) => {
   const ext = extname(path);
   if (![".html", ".js", ".css", ".json", ".xml", ".txt"].includes(ext)) return;
   const text = readFileSync(path, "utf8");
-  if (text.includes('href="/') || text.includes('src="/')) {
+  // The service worker can return offline.html for a failed navigation at any
+  // route depth. Its single root base keeps relative stylesheet and home links
+  // anchored to the site root; all other site references remain relative.
+  const checkedReferences = path === join(root, "offline.html")
+    ? text.replace('<base href="/">', "")
+    : text;
+  if (checkedReferences.includes('href="/') || checkedReferences.includes('src="/')) {
     failures.push(`Root-absolute asset/link found in ${path}`);
   }
   if (ext === ".html") {
