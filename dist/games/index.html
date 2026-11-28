@@ -67,22 +67,26 @@
       </section>
       <section class="tool-shell" id="app-error">
         <aside class="side-panel">
-          <h2>Mode</h2>
-          <div class="mode-list">
-            <button class="mode-button" type="button" data-mode="meaning">Tebak Arti <span>4 opsi</span></button>
-            <button class="mode-button" type="button" data-mode="reverse">Reverse Quiz <span>4 opsi</span></button>
-            <button class="mode-button" type="button" data-mode="typed">Ketik Jawaban <span>ketik</span></button>
-            <button class="mode-button" type="button" data-mode="truefalse">Benar / Salah <span>cepat</span></button>
-            <button class="mode-button" type="button" data-mode="matching">Matching Pairs <span>pasangkan</span></button>
-            <button class="mode-button" type="button" data-mode="memory">Memory <span>4-8 pasang</span></button>
-            <button class="mode-button" type="button" data-mode="daily">Daily Challenge <span>seed harian</span></button>
-            <button class="mode-button" type="button" data-mode="sentence">Kalimat Pendek <span>beta</span></button>
+          <div class="game-control-group" role="group" aria-labelledby="game-mode-heading">
+            <h2 id="game-mode-heading">Mode</h2>
+            <div class="mode-list">
+              <button class="mode-button" type="button" data-mode="meaning">Tebak Arti <span>4 opsi</span></button>
+              <button class="mode-button" type="button" data-mode="reverse">Reverse Quiz <span>4 opsi</span></button>
+              <button class="mode-button" type="button" data-mode="typed">Ketik Jawaban <span>ketik</span></button>
+              <button class="mode-button" type="button" data-mode="truefalse">Benar / Salah <span>cepat</span></button>
+              <button class="mode-button" type="button" data-mode="matching">Matching Pairs <span>pasangkan</span></button>
+              <button class="mode-button" type="button" data-mode="memory">Memory <span>4-8 pasang</span></button>
+              <button class="mode-button" type="button" data-mode="daily">Daily Challenge <span>seed harian</span></button>
+              <button class="mode-button" type="button" data-mode="sentence">Kalimat Pendek <span>beta</span></button>
+            </div>
           </div>
-          <h2>Jumlah soal</h2>
-          <div class="mode-list" id="session-size-list">
-            <button class="mode-button session-size-button" type="button" data-size="5">5 soal</button>
-            <button class="mode-button session-size-button" type="button" data-size="10">10 soal</button>
-            <button class="mode-button session-size-button" type="button" data-size="20">20 soal</button>
+          <div class="game-control-group" role="group" aria-labelledby="session-size-heading">
+            <h2 id="session-size-heading">Jumlah soal</h2>
+            <div class="mode-list" id="session-size-list">
+              <button class="mode-button session-size-button" type="button" data-size="5">5 soal</button>
+              <button class="mode-button session-size-button" type="button" data-size="10">10 soal</button>
+              <button class="mode-button session-size-button" type="button" data-size="20">20 soal</button>
+            </div>
           </div>
           <div class="action-row game-action-row">
             <button class="button secondary" type="button" id="daily-practice">Latihan Harian</button>
