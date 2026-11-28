@@ -2,12 +2,12 @@
 
 ## Latest verified checkpoint — 2026-11-28
 
-- Public `main`: `792cd7b1fe760eadf3e87a2c0786c7f9dc3b2d44`; tree `91fa21429840cd37d3259db7b2fe69aa0e3b4f61`.
-- PR #248 merged from expected head `3cb9fe8e8d8982023aab9207c666ddc2b6c87239`. It gives the game setup's mode and session-size control groups accessible names and adds a browser regression for those names, control counts, and the 320 px layout.
-- Exact-head Verify #46172607135 passed. Post-merge Verify #46173168475 passed on current `main`.
-- Cloudflare reported deployment success for commit `3cb9fe8e`, provider build `c32f80ff-7306-40b6-b1bf-1634d12cb091`. This confirms the provider build only; production live response identity remains NOT_VERIFIED.
-- Local checks on the PR worktree also passed: site/governance check, 252/252 unit tests, production build, performance budget, end-to-end browser suite, and committed-dist drift check.
-- Prior privacy cleanup remains current-tree only. PR #246 removed unnecessary source-specific metadata and linguistic examples; PR #247 recorded the cleanup checkpoint. No Git history rewrite or prior-deployment purge is claimed.
+- Public main: dbcda2426cb90b520d5c2f7f233e5075fe19076a; tree: f59a5b7bb4dfbba6e10f0ac0bb2fd2d9224a8715.
+- PR #248 merged the accessible labels for game setup control groups and a 320 px regression. PR #249 recorded the checkpoint and merged after exact-head Verify #46173685552 passed.
+- Current-main Verify #46174597161 passed the full verification job: 100 Playwright browser tests, build and drift checks, accessibility checks, and Lighthouse checks on 12 mobile/desktop profiles. Lighthouse performance scored 97–100 and accessibility scored 100 on those profiles.
+- A2 responsive/session acceptance and A3 accessibility/security/performance/PWA acceptance are complete for the current tested scope. Browser coverage includes the five-minute lesson → quiz → mistake review → spaced repetition → dictionary path, a 320 px version, dictionary sense alternatives, flashcard reviews, keyboard/touch flows, security headers, offline fallbacks, and synthetic-fixture isolation.
+- Cloudflare reported provider build success for PR #249 head bb10060d, build 1d0db140-91ee-4882-9539-d922cfd88ceb. This is provider evidence only; production live response identity remains NOT_VERIFIED.
+- Public issue #2 is closed; no open public PRs were present at the latest refresh.
 
 ## Public content state
 
@@ -30,7 +30,7 @@ The current-tree cleanup does not rewrite Git history, delete old refs, or claim
 
 ## Resume
 
-1. Continue responsive desktop/mobile browser flows, lesson/game experience, accessibility, privacy/security, performance, and PWA/offline improvements using isolated synthetic fixtures.
+1. Keep the completed A2/A3 browser acceptance green. Add isolated synthetic tests when a new responsive, accessibility, privacy/security, performance, or offline gap is found.
 2. Keep the public dataset empty and topic pages noindex until rights, quality, provenance, and learning gates pass.
 3. Continue data discovery only in the approved private workflow; transfer nothing without verified publication permission.
 4. Revisit direct live response verification only through a supported readback method; do not infer it from a build result.

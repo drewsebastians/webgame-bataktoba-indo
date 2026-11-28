@@ -2,9 +2,9 @@
 
 ## Current checkpoint
 
-Public `main` is `792cd7b1fe760eadf3e87a2c0786c7f9dc3b2d44` (tree `91fa21429840cd37d3259db7b2fe69aa0e3b4f61`). PR #248 added accessible labels for game setup control groups and a 320 px browser regression. Exact-head Verify #46172607135 and post-merge Verify #46173168475 both passed.
+Public main is dbcda2426cb90b520d5c2f7f233e5075fe19076a (tree f59a5b7bb4dfbba6e10f0ac0bb2fd2d9224a8715). PR #248 added accessible game-setup group names and a 320 px browser regression; PR #249 recorded the checkpoint. Exact-head #46173685552 and current-main Verify #46174597161 passed. The current-main run passed all 100 Playwright browser tests, build/drift checks, accessibility checks, and 12 Lighthouse mobile/desktop profiles (performance 97–100; accessibility 100).
 
-Cloudflare reported deployment success for commit `3cb9fe8e` (provider build `c32f80ff-7306-40b6-b1bf-1634d12cb091`). Direct live response identity remains NOT_VERIFIED; available readback could not provide page content. Treat provider and live-response evidence separately.
+Cloudflare reported provider build success for PR #249 head bb10060d (build 1d0db140-91ee-4882-9539-d922cfd88ceb). This does not verify the live response identity; that remains NOT_VERIFIED.
 
 ## Current public state
 
@@ -14,7 +14,7 @@ Readiness: ENGINEERING_READY=YES; DATA_READY=NO; PUBLICATION_READY=NO; LEARNING_
 
 ## Resume
 
-1. Continue desktop/mobile browser UX and learning flow work independently of source readiness. Prioritize uncovered responsive, keyboard/touch, mistake-review, spaced-repetition, session, and offline paths from current main.
+1. Maintain the completed A2/A3 browser acceptance with isolated synthetic fixtures. Add new engineering work when current-main evidence shows a gap.
 2. Run the current exact-head CI workflow for each change; keep browser fixtures synthetic and isolated from production data.
 3. Continue source discovery and rights/provenance checks in the private Engine workflow. Do not copy restricted metadata or content here without verified publication permission.
 4. Keep direct live response verification open until a supported method can confirm the deployed artifact.
