@@ -124,9 +124,11 @@ test("game mode and session-size controls expose named groups and mobile touch t
   await expect(modeGroup.locator(".mode-button[data-mode]")).toHaveCount(8);
   await expect(sessionSizeGroup.locator(".session-size-button")).toHaveCount(3);
 
+  const groupWidth = await sessionSizeGroup.boundingBox();
+  expect(groupWidth?.width ?? 0, "session-size group should retain usable width on mobile").toBeGreaterThanOrEqual(240);
   for (const button of await sessionSizeGroup.locator(".session-size-button").all()) {
     const target = await button.boundingBox();
-    expect(target?.width ?? 0, "session-size target should fill its mobile group").toBeGreaterThanOrEqual(280);
+    expect(target?.width ?? 0, "session-size target should fill its mobile group").toBeGreaterThanOrEqual((groupWidth?.width ?? 0) - 2);
     expect(target?.height ?? 0, "session-size target should be at least 44px tall").toBeGreaterThanOrEqual(44);
   }
 });
