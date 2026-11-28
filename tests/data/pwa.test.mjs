@@ -25,10 +25,76 @@ describe("PWA manifest", () => {
 describe("service worker", () => {
   const sw = readFileSync(new URL("sw.js", root), "utf8");
 
-  it("versions its caches and cleans old ones on activation", () => {
-    assert.match(sw, /CACHE_VERSION\s*=\s*"/);
-    assert.match(sw, /caches\s*\.\s*keys\(\)/);
-    assert.match(sw, /caches\s*\.\s*delete/);
+  it("cleans only its own stale caches during activation", async () => {
+    const listeners = new Map();
+    const deleted = [];
+    const caches = {
+      async keys() {
+        return [
+          "btp-v1-shell",
+          "btp-v2-runtime",
+          "btp-v3-obsolete",
+          "btp-v3-shell",
+          "btp-v3-runtime",
+          "another-app-cache",
+          "shared-workbox-runtime",
+        ];
+      },
+      async delete(key) {
+        deleted.push(key);
+        return true;
+      },
+    };
+    const self = {
+      location: new URL("https://app.example.test/sw.js"),
+      clients: { claim: async () => {} },
+      addEventListener(name, handler) {
+        listeners.set(name, handler);
+      },
+      skipWaiting: async () => {},
+    };
+    runInNewContext(sw, { self, caches, URL, Promise });
+
+    let activation;
+    listeners.get("activate")({ waitUntil(promise) { activation = promise; } });
+    await activation;
+
+    assert.deepEqual(deleted, ["btp-v1-shell", "btp-v2-runtime", "btp-v3-obsolete"]);
+    assert.match(sw, /CACHE_VERSION\s*=\s*"btp-v3"/);
+  });
+
+  it("keeps query-bearing published-data requests out of runtime caching", () => {
+    const listeners = new Map();
+    const opened = [];
+    const caches = {
+      async open(name) {
+        opened.push(name);
+        return {};
+      },
+    };
+    const self = {
+      location: new URL("https://app.example.test/sw.js"),
+      addEventListener(name, handler) {
+        listeners.set(name, handler);
+      },
+    };
+    runInNewContext(sw, { self, caches, URL });
+
+    let intercepted = false;
+    let backgroundWorkScheduled = false;
+    listeners.get("fetch")({
+      request: {
+        method: "GET",
+        mode: "cors",
+        url: "https://app.example.test/data/published/items.json?session=synthetic-private-marker",
+      },
+      respondWith() { intercepted = true; },
+      waitUntil() { backgroundWorkScheduled = true; },
+    });
+
+    assert.equal(intercepted, false);
+    assert.equal(backgroundWorkScheduled, false);
+    assert.deepEqual(opened, []);
   });
 
   it("uses network-first for navigations with offline fallback", () => {
