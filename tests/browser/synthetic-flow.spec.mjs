@@ -16,7 +16,7 @@ async function expectNoSeriousAccessibilityViolations(page) {
   expect(serious.map((violation) => `${violation.id}:${violation.nodes.length}`)).toEqual([]);
 }
 
-async function answerMeaningQuestion(page, { wrong = false, checkAccessibility = false } = {}) {
+async function answerMeaningQuestion(page, { wrong = false, checkAccessibility = false, touch = false } = {}) {
   const prompt = (await page.locator(".prompt-text").textContent())?.trim();
   const item = SYNTHETIC_WEBGAME_ITEMS.find((entry) => entry.batak === prompt);
   expect(item, `quiz prompt ${prompt}`).toBeTruthy();
@@ -25,7 +25,9 @@ async function answerMeaningQuestion(page, { wrong = false, checkAccessibility =
     ? visibleAnswers.find((label) => label !== item.indonesia)
     : item.indonesia;
   expect(answer).toBeTruthy();
-  await page.getByRole("button", { name: answer, exact: true }).click();
+  const answerButton = page.getByRole("button", { name: answer, exact: true });
+  if (touch) await answerButton.tap();
+  else await answerButton.click();
   const feedback = page.locator("#feedback");
   await expect(feedback).toHaveAttribute("aria-live", "polite");
   await expect(feedback).toHaveText(
@@ -35,7 +37,8 @@ async function answerMeaningQuestion(page, { wrong = false, checkAccessibility =
   await expect(continuation).toBeEnabled();
   if (checkAccessibility) await expectNoSeriousAccessibilityViolations(page);
   await expect(continuation).toBeFocused();
-  await continuation.click();
+  if (touch) await continuation.tap();
+  else await continuation.click();
   if (await page.locator(".prompt-text").count()) {
     await expect(page.locator(".prompt-text")).toBeFocused();
   } else {
@@ -222,6 +225,100 @@ test("five-minute lesson → quiz → mistake review → spaced repetition → d
   await expect(firstResult).toContainText("SYNTHETIC_BT_001");
   await firstResult.click();
   await expect(page.locator(".result-detail")).toBeVisible();
+});
+
+test("320px synthetic five-minute session stays contained across lesson, quiz, review, spaced repetition and dictionary", async ({ page }) => {
+  await installSyntheticContentRoutes(page);
+  await page.setViewportSize({ width: 320, height: 720 });
+
+  const assertNoHorizontalOverflow = async () => {
+    const dimensions = await page.evaluate(() => ({
+      viewport: document.documentElement.clientWidth,
+      document: document.documentElement.scrollWidth,
+      body: document.body.scrollWidth,
+    }));
+    expect(dimensions.viewport).toBe(320);
+    expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+    expect(dimensions.body).toBeLessThanOrEqual(dimensions.viewport);
+  };
+  const assertTouchTarget = async (locator, label) => {
+    await locator.scrollIntoViewIfNeeded();
+    const box = await locator.boundingBox();
+    expect(box?.width ?? 0, `${label} should be at least 44px wide`).toBeGreaterThanOrEqual(44);
+    expect(box?.height ?? 0, `${label} should be at least 44px high`).toBeGreaterThanOrEqual(44);
+    expect(box?.x ?? -1, `${label} should remain inside the viewport`).toBeGreaterThanOrEqual(0);
+    expect((box?.x ?? 0) + (box?.width ?? 0), `${label} should remain inside the viewport`).toBeLessThanOrEqual(320);
+  };
+
+  await completeSyntheticLesson(page, { stopAtMistakeReview: true, touch: true });
+  await assertNoHorizontalOverflow();
+  const lessonReviewContinue = page.getByRole("button", { name: "Lanjut ke ringkasan" });
+  await assertTouchTarget(lessonReviewContinue, "lesson mistake-review continuation");
+  await lessonReviewContinue.tap();
+  await expect(page.getByRole("heading", { name: "Lesson selesai" })).toBeVisible();
+  await assertNoHorizontalOverflow();
+
+  await page.goto("/games/");
+  await page.locator('.session-size-button[data-size="5"]').tap();
+  await expect(page.locator(".prompt-text")).toBeFocused();
+  await assertNoHorizontalOverflow();
+  await assertTouchTarget(page.locator(".option").first(), "quiz answer");
+
+  for (let index = 0; index < 5; index += 1) {
+    await answerMeaningQuestion(page, { wrong: index === 0, touch: true });
+    await assertNoHorizontalOverflow();
+  }
+  await expect(page.getByRole("heading", { name: "Sesi selesai" })).toBeVisible();
+  const reviewMistakes = page.locator("#review-mistakes");
+  await assertTouchTarget(reviewMistakes, "mistake-review action");
+  await reviewMistakes.tap();
+  await expect(page.locator(".prompt-text")).toBeFocused();
+  await assertNoHorizontalOverflow();
+
+  const reviewPrompt = (await page.locator(".prompt-text").textContent())?.trim();
+  const reviewItem = SYNTHETIC_WEBGAME_ITEMS.find((entry) => entry.batak === reviewPrompt);
+  expect(reviewItem, `synthetic mistake-review prompt ${reviewPrompt}`).toBeTruthy();
+  const reviewAnswer = page.getByRole("button", { name: reviewItem.indonesia, exact: true });
+  await assertTouchTarget(reviewAnswer, "mistake-review answer");
+  await reviewAnswer.tap();
+  const reviewContinuation = page.locator("#next-question");
+  await assertTouchTarget(reviewContinuation, "mistake-review continuation");
+  await reviewContinuation.tap();
+  await expect(page.getByRole("heading", { name: "Review kesalahan selesai" })).toBeVisible();
+  await assertNoHorizontalOverflow();
+
+  await page.goto("/flashcards/");
+  const flashcardFilter = page.locator("#fc-filter");
+  await assertTouchTarget(flashcardFilter, "spaced-review filter");
+  await flashcardFilter.selectOption("all");
+  const flashcard = page.locator("#flashcard-card");
+  await expect(flashcard).toBeVisible();
+  await expect(flashcard).toContainText("SYNTHETIC_BT_");
+  await assertNoHorizontalOverflow();
+  const rating = page.getByRole("button", { name: "3 Benar", exact: true });
+  await assertTouchTarget(rating, "spaced-review rating");
+  await rating.tap();
+  const scheduled = await page.evaluate(() => {
+    const progress = JSON.parse(localStorage.getItem("batakTobaPlay.progress.v2") ?? "{}");
+    return Object.values(progress.items ?? {}).some((stats) =>
+      stats.reviewStage > 0 && stats.nextReviewAt > Date.now(),
+    );
+  });
+  expect(scheduled).toBe(true);
+  await assertNoHorizontalOverflow();
+
+  await page.goto("/dictionary/");
+  const dictionarySearch = page.locator("#dictionary-search");
+  await assertTouchTarget(dictionarySearch, "dictionary search");
+  await dictionarySearch.fill("SYNTHETIC_BT_001");
+  const result = page.locator(".result-row-toggle").first();
+  await expect(result).toContainText("SYNTHETIC_BT_001");
+  await assertTouchTarget(result, "dictionary result");
+  await assertNoHorizontalOverflow();
+  await result.tap();
+  await expect(page.locator(".result-detail")).toBeVisible();
+  await expect(page.locator(".result-detail")).toContainText("SYNTHETIC_TEST_ONLY_CONTEXT");
+  await assertNoHorizontalOverflow();
 });
 
 test("dictionary shows per-sense context safely with recorded alternatives", async ({ page }) => {
