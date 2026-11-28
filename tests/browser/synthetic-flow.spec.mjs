@@ -600,7 +600,29 @@ test("mobile due flashcard review removes mastered cards and keeps focus on prog
 });
 
 test("320px touch due flashcard review remains within the viewport", async ({ page }) => {
-  await installSyntheticContentRoutes(page);
+  const splitAt = 4;
+  const themedItems = SYNTHETIC_WEBGAME_ITEMS.map((item, index) => ({
+    ...item,
+    themes: [index < splitAt ? "angka" : "keluarga"],
+  }));
+  const itemIds = themedItems.map((item) => item.id);
+  const topics = {
+    ...SYNTHETIC_TOPICS,
+    topics: [
+      { ...SYNTHETIC_TOPICS.topics[0], itemIds: itemIds.slice(0, splitAt), poolItems: splitAt },
+      {
+        ...SYNTHETIC_TOPICS.topics[0],
+        slug: "keluarga",
+        title: "Synthetic Fixture Family Topic",
+        itemIds: itemIds.slice(splitAt),
+        poolItems: itemIds.length - splitAt,
+      },
+    ],
+  };
+  await installSyntheticContentRoutes(page, {
+    "word-pairs.json": { schemaVersion: 1, items: themedItems },
+    "topics.json": topics,
+  });
   await page.setViewportSize({ width: 320, height: 720 });
   const dueItems = SYNTHETIC_WEBGAME_ITEMS.slice(0, 2);
   await page.addInitScript(({ itemIds }) => {
@@ -632,7 +654,33 @@ test("320px touch due flashcard review remains within the viewport", async ({ pa
   const expectNoHorizontalOverflow = async () => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   };
+  const theme = page.locator("#fc-theme");
+  await theme.focus();
+  await theme.selectOption("keluarga");
+  await expect(theme).toBeFocused();
+  await expect(page.locator("#flashcard-toolbar .pill")).toHaveText("4 kartu");
+  await expect(page.locator("#flashcard-card")).toContainText(themedItems[splitAt].batak);
+  await expectNoHorizontalOverflow();
+
+  const filter = page.locator("#fc-filter");
+  await filter.focus();
+  await filter.selectOption("saved");
+  await expect(filter).toBeFocused();
+  await expect(page.locator("#flashcard-toolbar .pill")).toHaveText("0 kartu");
+  await expectNoHorizontalOverflow();
+
+  await theme.focus();
+  await theme.selectOption("all");
+  await expect(theme).toBeFocused();
+  await filter.focus();
+  await filter.selectOption("all");
+  await expect(filter).toBeFocused();
+  await expect(page.locator("#flashcard-toolbar .pill")).toHaveText("8 kartu");
+  await expectNoHorizontalOverflow();
+
   await page.locator("#fc-filter").selectOption("due");
+  await expect(page.locator("#fc-filter")).toBeFocused();
+  await expect(page.locator("#flashcard-toolbar .pill")).toHaveText("2 kartu");
   await expectNoHorizontalOverflow();
 
   const expectTouchTarget = async (locator, label) => {
@@ -679,6 +727,12 @@ test("320px touch due flashcard review remains within the viewport", async ({ pa
   await expect(emptyState).toContainText("Tidak ada kartu untuk filter ini");
   await expect(emptyState).toBeFocused();
   await expect(page.locator("#flashcard-toolbar")).toContainText("0 kartu");
+  await expectNoHorizontalOverflow();
+
+  const shuffle = page.locator("#fc-shuffle");
+  await shuffle.tap();
+  await expect(shuffle).toHaveAttribute("aria-pressed", "true");
+  await expect(shuffle).toBeFocused();
   await expectNoHorizontalOverflow();
 
   const scheduledItems = await page.evaluate((itemIds) => {
