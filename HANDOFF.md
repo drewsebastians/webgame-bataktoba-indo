@@ -1,3 +1,14 @@
+## Latest execution checkpoint — 2026-11-28 23:16 WIB (A3 320px cross-route short session merged)
+
+- PUBLIC `main` is 3cf2fab094bfb268180926a410e1de0e4b9927a0 / tree 0cf770640a0e3e8a17056fefc19a79105b63de3c. PR [#242](https://github.com/drewsebastians/webgame-bataktoba-indo/pull/242) adds a touch-driven synthetic 320px session across lesson, five-question quiz, mistake review, spaced review and dictionary. CI exposed dictionary detail text widening the document to 344px; `overflow-wrap:anywhere` now keeps unbroken context inside the viewport. No learning content was changed.
+- Exact-head Verify [#46163464140](https://github.com/drewsebastians/webgame-bataktoba-indo/actions/runs/46163464140) and post-main Verify [#46163909879](https://github.com/drewsebastians/webgame-bataktoba-indo/actions/runs/46163909879) succeeded. Post-main passed 247 unit tests, 98 Playwright browser tests, build, smoke, performance budget, axe, synthetic-fixture isolation and committed-dist parity. Twelve Lighthouse profiles passed: Accessibility 100 throughout, mobile Performance 96–99, desktop 100.
+- Main CI artifact `verified-public-site-dist-46163909879` is available at 119,620 bytes (archive SHA-256 `aae93928c8795e46bcf13381ab6155dcd2f902df15aa75b98c01dc6599aacebb`). Cloudflare Workers Builds reported production build success: Build ID `540db057-720f-49b1-8e9f-d8f17963671b`, Version ID `ae6ab1e1-074e-45a3-a361-cbffc7abc303`.
+- Direct reads of the Pages homepage and dictionary route returned “not accessible via this tool.” Provider build success and a CI artifact do not verify which bytes are currently served; live served-artifact identity remains NOT_VERIFIED.
+- Published learner data remains empty (0 records); thin topic routes remain noindex; synthetic fixtures are absent from the release artifact. No private Engine metadata or content was added to the public repository. Readiness remains ENGINEERING_READY=YES; DATA_READY=NO; PUBLICATION_READY=NO; LEARNING_READY=NO; MONETIZATION_READY=DEFERRED.
+- Continue A3 with remaining offline/browser privacy and security checks using isolated synthetic fixtures. Keep the public catalog empty/noindex until the separate quality and rights gates pass; retry live readback through a supported route when available.
+
+---
+
 ## Latest execution checkpoint — 2026-11-28 22:40 WIB (A3 320px flashcard flow merged)
 
 - PUBLIC main is `9b21d8a8aa63612811a04712960ffd2292ed1296` / tree `f59e5502c4d95e087ff6327e78398c745fcf6be4`. PR [#240](https://github.com/drewsebastians/webgame-bataktoba-indo/pull/240) adds synthetic-only 320px coverage for topic/deck filters, zero-result and restored states, keyboard focus, due review, touch targets, shuffle and horizontal overflow.
