@@ -9,21 +9,28 @@
 - Do not fabricate translations, assert HUMAN_REVIEWED without documented human inspection, or claim rights clearance without evidence.
 - Report ENGINEERING_READY, DATA_READY, PUBLICATION_READY, LEARNING_READY, and MONETIZATION_READY separately.
 
-## P0 — Current-tree privacy cleanup
+## Latest verified checkpoint — 2026-11-28
 
-Completed in PR #246. Main is 330733209f615bb85c9212d6e6b2d09a1aab8569 / tree 9825ba6ada88e98573c5a478af2fef763bcf4804. Exact-head Verify #46170121251 and post-main Verify #46170589288 succeeded. The public source registry is empty, publication pools and lessons are empty, and topic pages remain noindex. Git history and earlier deployments were not rewritten or purged.
+- Public `main`: `792cd7b1fe760eadf3e87a2c0786c7f9dc3b2d44`; tree `91fa21429840cd37d3259db7b2fe69aa0e3b4f61`.
+- PR #248 added accessible names for game setup groups and a browser regression for group names, control counts, and the 320 px layout. Exact-head Verify #46172607135 and post-main Verify #46173168475 passed.
+- Cloudflare reported a successful provider build for commit `3cb9fe8e`, build `c32f80ff-7306-40b6-b1bf-1634d12cb091`. Production live response identity remains NOT_VERIFIED.
+- The public learning pools, lessons, and source registry remain empty; topic pages remain noindex.
+
+## P0 — Current-tree privacy boundary
+
+PR #246 removed unnecessary source-specific metadata and linguistic examples from the current public tree; PR #247 recorded the cleanup checkpoint. Do not rewrite Git history or claim old deployments/caches were purged. Keep the public data boundary empty until rights and quality gates pass.
 
 ## P0 — Browser engineering
 
-Continue responsive UX, lesson/quiz flow, flashcards, dictionary, mistake review, spaced repetition, 5–10 minute sessions, accessibility, performance, privacy/security, and PWA/offline behavior. Use isolated synthetic fixtures and keep test markers out of production assets. Preserve the fail-closed adapter contract for schema, alternatives, sense, topic, provenance, and per-game eligibility.
+Continue responsive desktop/mobile UX, lesson and quiz flow, flashcards, dictionary, mistake review, spaced repetition, 5–10 minute sessions, accessibility, performance, privacy/security, and PWA/offline behavior. PR #248 improves accessible naming in game setup. Use isolated synthetic fixtures and keep test markers out of production assets. Preserve fail-closed schema, alternatives, sense, topic, provenance, and per-game eligibility checks.
 
 ## P1 — Private data work
 
-Continue source discovery in the approved private workflow. Prioritize non-Bible Batak Toba sources relevant to numbers, greetings, and family, then expand to other game needs. Keep source metadata, evidence, rights assessments, and records private unless publication is verified for each use.
+Continue non-Bible Batak Toba discovery for numbers, greetings, and family in the private workflow. Track source identity, rights, provenance, independence, conflicts, topic coverage, and per-game eligibility. Do not transfer metadata or content to this public repository without verified publication permission.
 
 ## Deployment verification
 
-Cloudflare reported a successful provider build for PR head f051c104. Direct live response identity is NOT_VERIFIED because available readback tools could not return the page. Do not treat the PR build as proof of the production artifact.
+Provider build success and direct live response are separate evidence. Direct live response identity remains NOT_VERIFIED until a supported readback confirms the deployed artifact.
 
 ## Readiness
 
