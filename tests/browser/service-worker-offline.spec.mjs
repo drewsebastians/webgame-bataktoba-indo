@@ -176,3 +176,48 @@ test("first-visit fallback stays accessible across remaining core routes", async
   }
   await context.setOffline(false);
 });
+
+test("uncached offline fallback resolves its assets and home link at 320px", async ({ page, context }) => {
+  await page.setViewportSize({ width: 320, height: 720 });
+  await page.goto("/");
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await expect.poll(
+    () => page.evaluate(() => Boolean(navigator.serviceWorker.controller)),
+    { timeout: 15000, message: "service worker did not take control before the mobile offline check" },
+  ).toBe(true);
+
+  await expect.poll(
+    () => page.evaluate(() => Boolean(document.querySelector('link[rel="stylesheet"]')?.sheet)),
+    { timeout: 10000, message: "the root stylesheet was not loaded before disconnecting" },
+  ).toBe(true);
+  await context.setOffline(true);
+  await page.goto("/uncached/offline-probe/", { waitUntil: "domcontentloaded" });
+  await expect(page.getByRole("heading", { name: "Kamu sedang offline" })).toBeVisible();
+  await expect(page.locator("base")).toHaveAttribute("href", "/");
+  await expect(page.locator('link[rel="stylesheet"]')).toHaveAttribute(
+    "href",
+    /^assets\/css\/styles\.[\da-f]{8}\.css$/,
+  );
+
+  const layout = await page.evaluate(() => ({
+    viewport: document.documentElement.clientWidth,
+    document: document.documentElement.scrollWidth,
+    body: document.body.scrollWidth,
+    stylesheetLoaded: [...document.styleSheets].some((sheet) => sheet.href?.includes("/assets/css/styles.")),
+    resolvedStylesheetPath: new URL(document.querySelector('link[rel="stylesheet"]').href).pathname,
+  }));
+  expect(layout.viewport).toBe(320);
+  expect(layout.document).toBeLessThanOrEqual(layout.viewport);
+  expect(layout.body).toBeLessThanOrEqual(layout.viewport);
+  expect(layout.stylesheetLoaded).toBe(true);
+  expect(layout.resolvedStylesheetPath).toMatch(/^\/assets\/css\/styles\.[\da-f]{8}\.css$/);
+
+  const homeLink = page.getByRole("link", { name: "Coba ke halaman utama" });
+  await expect(homeLink).toHaveAttribute("href", "./");
+  await expect.poll(() => page.evaluate(() => new URL(document.querySelector(".button").href).pathname)).toBe("/");
+  const box = await homeLink.boundingBox();
+  expect(box?.width ?? 0).toBeGreaterThanOrEqual(44);
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(44);
+  await homeLink.click();
+  await expect(page).toHaveURL(/\/$/);
+});
