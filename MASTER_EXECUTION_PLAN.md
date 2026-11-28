@@ -2,44 +2,43 @@
 
 ## Guardrails
 
-- Product target is a desktop and mobile browser website, not a native app.
+- Product target remains a desktop and mobile browser website, not a native app.
 - Website engineering and private source discovery proceed in parallel.
-- Keep learner pools and lessons empty, and topic pages noindex, until quality, provenance, and rights gates pass.
+- Keep published pools empty and topic routes noindex until quality, provenance, and rights gates pass.
 - Keep restricted source data and metadata in the approved private location.
-- Do not fabricate translations, assert HUMAN_REVIEWED without documented human inspection, or claim rights clearance without evidence.
+- Do not fabricate translations, claim HUMAN_REVIEWED without human inspection, or claim rights clearance without evidence.
 - Report ENGINEERING_READY, DATA_READY, PUBLICATION_READY, LEARNING_READY, and MONETIZATION_READY separately.
 
 ## Latest verified checkpoint — 2026-11-28
 
-- Public main: dbcda2426cb90b520d5c2f7f233e5075fe19076a; tree f59a5b7bb4dfbba6e10f0ac0bb2fd2d9224a8715.
-- PR #248 merged accessible names for the game mode/session-size groups and a browser regression at 320 px. PR #249 recorded the checkpoint. Exact-head Verify #46173685552 and current-main Verify #46174597161 passed.
-- Current-main CI ran 100 Playwright browser tests, build and drift checks, accessibility checks, and 12 Lighthouse mobile/desktop profiles. Lighthouse performance scored 97–100; accessibility scored 100.
-- A2 responsive/browser-session acceptance and A3 accessibility/privacy-security/performance/PWA acceptance passed for the current tested scope. Synthetic flows cover lesson → quiz → mistake review → spaced repetition → dictionary, flashcards, keyboard/touch controls, 320/640 px layouts, offline fallback and fixture isolation.
-- Cloudflare reported a successful provider build for PR #249 head bb10060d, build 1d0db140-91ee-4882-9539-d922cfd88ceb. Direct production response identity remains NOT_VERIFIED.
-- Public learning pools and lessons remain empty, the public source registry is empty, and topic routes remain noindex. Issue #2 is closed and no open PRs were present at refresh.
+- Validated code checkpoint: main `1680127fa587613eb2c294c00d5803df87078b27`, tree `080571d5bf7ebad858ca613cceb9007ac2951581`; PR #250 captured the docs checkpoint from head `0d2ec69c2b910e00b23fcf3fc1221c337b74e590`.
+- Exact-head Verify #46176815635 and post-merge Verify #46177371510 succeeded. The full workflow completed check, unit, build, smoke, browser, axe, Lighthouse, dist-drift, and public-artifact upload.
+- 100 Playwright browser tests passed. The synthetic acceptance covered 320/640 px, session/quiz/review/dictionary, flashcards, keyboard/touch, sense alternatives, security headers, offline fallback, and fixture isolation. Twelve Lighthouse profiles measured performance 97–100 and accessibility 100.
+- Cloudflare reported a successful provider production build for PR #250 head `0d2ec69c`, build `492ee2ca-3c20-4263-aab0-e2ee96658227`. Direct live response/artifact identity remains NOT_VERIFIED.
+- A2 responsive/session and A3 accessibility/privacy/security/performance/PWA acceptance are done for the tested scope. O1 direct-live verification remains blocked. The public issue #2 is closed.
 
-## P0 — Current-tree privacy boundary
+## P0 — Public privacy boundary
 
-PR #246 removed unnecessary source-specific metadata and linguistic examples from the current public tree; PR #247 recorded the cleanup checkpoint. Do not rewrite Git history or claim old deployments/caches were purged. Keep the public data boundary empty until rights and quality gates pass.
+Keep source registry, published items, and lesson pools empty; keep zero-pool topic pages noindex. Do not rewrite Git history or claim old deployments/caches were purged. Transfer no private data or metadata.
 
 ## P0 — Browser engineering
 
-Current A2 responsive/session and A3 accessibility/privacy-security/performance/PWA acceptance passed on current main. Keep the 5–10 minute lesson/quiz/review/dictionary flows, flashcards, keyboard/touch controls, offline paths, and synthetic-fixture isolation covered in CI. Preserve the fail-closed adapter checks for schema, alternatives, sense, topic, provenance, and per-game eligibility; keep test markers out of production assets.
+Maintain the completed synthetic browser flows and fail-closed upstream adapter checks for schema, alternatives, sense disambiguation, topic mapping, provenance, rights/release gates, and eligibility per game. Add tests only for concrete gaps; isolate all fixtures from production.
 
 ## P1 — Private data work
 
-Continue non-Bible Batak Toba discovery for numbers, greetings, and family in the private workflow. Track source identity, rights, provenance, independence, conflicts, topic coverage, and per-game eligibility. Do not transfer metadata or content to this public repository without verified publication permission.
+Continue non-Bible Batak Toba discovery for numbers, greetings, and family in the private workflow. Track source identity, rights, processing authority, provenance, source-family independence, conflicts, topic coverage, and per-game eligibility. Do not transfer metadata/content without verified publication permission.
 
 ## Deployment verification
 
-Provider build success and direct live response are separate evidence. Direct live response identity remains NOT_VERIFIED until a supported readback confirms the deployed artifact.
+Provider build success and direct live response are separate evidence. O1 remains blocked until a supported readback proves the served artifact identity.
 
 ## Readiness
 
-- ENGINEERING_READY: YES for merged code and verified CI artifact.
+- ENGINEERING_READY: YES for current code and verified CI artifact.
 - DATA_READY: NO.
 - PUBLICATION_READY: NO.
 - LEARNING_READY: NO.
 - MONETIZATION_READY: DEFERRED.
 
-A successful build or deployment does not establish data, publication, learning, or monetization readiness.
+A successful build or provider deployment does not establish data, publication, learning, or monetization readiness.
