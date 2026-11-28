@@ -1,3 +1,15 @@
+## Latest execution checkpoint — 2026-11-28 22:40 WIB (A3 320px flashcard flow merged)
+
+- PUBLIC main is `9b21d8a8aa63612811a04712960ffd2292ed1296` / tree `f59e5502c4d95e087ff6327e78398c745fcf6be4`. PR [#240](https://github.com/drewsebastians/webgame-bataktoba-indo/pull/240) adds synthetic-only 320px coverage for topic/deck filters, zero-result and restored states, keyboard focus, due review, touch targets, shuffle and horizontal overflow.
+- Exact-head Verify [#46160127651](https://github.com/drewsebastians/webgame-bataktoba-indo/actions/runs/46160127651) and post-main Verify [#46160528495](https://github.com/drewsebastians/webgame-bataktoba-indo/actions/runs/46160528495) succeeded. The main run reports 247 unit tests, 97 Playwright tests, build/smoke, performance budget, accessibility/Lighthouse, synthetic fixture and artifact isolation, and committed-dist parity all passed.
+- The verified public-site CI artifact `verified-public-site-dist-46160528495` exists at 119,592 bytes (SHA-256 `9c6fd972fec9e21b9de794d818319e5d822d0c3374f54d137071336e3aee6c1a`). This batch changed a test only; runtime code and published data did not change.
+- Published learner records remain 0 and topic routes remain noindex; synthetic fixtures remain outside the release artifact. No private source metadata or content was added to the public repository, and no Git history was rewritten.
+- Cloudflare provider status and live served-artifact identity remain NOT_VERIFIED. The available commit-status endpoint returned no provider check; the web reader reported the Pages URL inaccessible, and the browser reader could not inspect it under its URL policy. Do not infer a live deployment from the CI artifact.
+- Readiness remains ENGINEERING_READY=YES; DATA_READY=NO; PUBLICATION_READY=NO; LEARNING_READY=NO; MONETIZATION_READY=DEFERRED.
+- Resume with a synthetic 320px cross-route short-session pass (lesson, quiz, mistake review, spaced review and dictionary), then the remaining offline/security checks. Keep content empty/noindex until all quality and rights gates pass.
+
+---
+
 ## Latest execution checkpoint — 2026-11-19 02:22:49 UTC (PWA install prompt merged)
 
 - PUBLIC main is 80d0937f1d1aa7f2c581e9df62abdc352127fb8c / tree 5d29e627c6f6b2237cf6c89f2b257bbb5893c5a6. Web PR #238 merged; it adds a browser-native install action shown only when supported by the browser, activated explicitly by the learner, and reports accepted, dismissed, or installed status without adding tracking or content.
