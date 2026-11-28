@@ -669,8 +669,10 @@ test("320px touch due flashcard review remains within the viewport", async ({ pa
   await expect(page.locator("#flashcard-toolbar .pill")).toHaveText("0 kartu");
   await expectNoHorizontalOverflow();
 
+  await theme.focus();
   await theme.selectOption("all");
   await expect(theme).toBeFocused();
+  await filter.focus();
   await filter.selectOption("all");
   await expect(filter).toBeFocused();
   await expect(page.locator("#flashcard-toolbar .pill")).toHaveText("8 kartu");
