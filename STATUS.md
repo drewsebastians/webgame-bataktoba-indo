@@ -1,20 +1,20 @@
 # Batak Toba Play — Status
 
-## Latest verified checkpoint — 2026-11-28
+## Latest verified checkpoint — 2026-11-29
 
-- Validated web code checkpoint: main `1680127fa587613eb2c294c00d5803df87078b27`, tree `080571d5bf7ebad858ca613cceb9007ac2951581`. PR #250 (documentation checkpoint) merged from `0d2ec69c2b910e00b23fcf3fc1221c337b74e590`.
-- Exact-head Verify #46176815635 and post-merge main Verify #46177371510 both succeeded. The post-merge run completed check, unit, build, smoke, browser, axe, Lighthouse, committed-dist drift, and public-artifact upload steps.
-- Browser evidence: 100 Playwright tests passed. Lighthouse covered 12 mobile/desktop profiles; performance was 97–100 and accessibility was 100.
-- Tested scope includes responsive 320/640 px layouts, keyboard/touch navigation, five-minute lesson → quiz → mistake review → spaced repetition → dictionary, flashcards, alternatives and sense context, offline fallback, security headers, and isolated synthetic fixtures. The public data adapter still fails closed on schema, provenance, rights/release gates, and per-game eligibility.
-- Cloudflare's PR #250 comment reports a successful provider production build for commit `0d2ec69c` (build `492ee2ca-3c20-4263-aab0-e2ee96658227`). This is provider-build evidence; direct live response/artifact identity remains `NOT_VERIFIED`.
-- Public issue #2 is closed. No content-bearing change or restricted source metadata was added by this checkpoint.
+- Public repository remains PUBLIC. Verified `main`: `944f5b17abc86092b72f5ff0f695ddb71d9d32fc`, tree `599b1f554d88c972aa8585aa20464cf80bebc48b`. No open PRs; public Issue #2 is closed.
+- PR #251 merged the post-CI documentation checkpoint from `6edf002de9948522f0abf222b009a4f0599733f3`. Exact-head Verify #46178221779 and post-merge main Verify #46178589900 both succeeded.
+- Post-merge Verify #46178589900 passed 252 Node tests, 100 Playwright tests, site check, deterministic build, smoke checks, axe, Lighthouse, committed-dist drift, and public artifact upload. Twelve mobile/desktop Lighthouse profiles scored performance 96–100 and accessibility 100.
+- The current run uploaded `verified-public-site-dist-46178589900` (artifact ID 15276404214). Downloaded ZIP SHA-256 `88a2dc8e98299773deb9b71c9171bc37560827f82af50b361dcd14acb70e01e6` matches GitHub's artifact digest. Its 58 files are the generated `dist` site. Published learning items, words, phrases, sentences, and lessons are empty; topic routes remain noindex. Artifact scanning found no tested synthetic-fixture markers and no `B24-` private metadata identifiers.
+- Cloudflare Workers Builds reported a successful production provider build for this main commit: build `3063c4a6-409b-499c-9681-14d315ab9c63`, version `f23715a9-af70-41eb-b29b-32d2403dcb47`. Provider build success does not prove which bytes the public endpoint currently serves. Direct live response/artifact identity remains `NOT_VERIFIED`; the supported readback did not succeed in this environment.
+- This docs checkpoint adds no application code, learning records, restricted source metadata, or synthetic fixtures. Git history and old deployments/caches were not rewritten or claimed purged.
 
 ## Public content state
 
 - Published words, phrases, sentences, learning items, and lessons: 0.
 - Topic pools: 0; empty topic routes remain noindex.
 - Public source registry: empty.
-- No restricted source records or metadata are included in the current public tree.
+- Current generated artifact contains no restricted Engine metadata or synthetic test fixtures.
 
 ## Readiness
 
@@ -26,11 +26,11 @@
 
 ## Historical exposure
 
-The current-tree privacy boundary does not rewrite Git history, remove old refs, or prove earlier deployments and caches were purged. Direct live artifact identity remains NOT_VERIFIED.
+The current-tree privacy boundary does not rewrite Git history or prove earlier deployments and caches were purged. Direct live artifact identity remains NOT_VERIFIED.
 
 ## Resume
 
-1. Keep A2 responsive-session and A3 accessibility/security/performance/PWA checks green; add synthetic regressions when a new gap is identified.
-2. Continue private source discovery independently. Transfer no restricted data or metadata without verified publication permission.
-3. Keep empty public pools and noindex routes until quality, provenance, rights, and learning gates pass.
-4. Resume direct live response verification only through a supported readback method.
+1. Keep the verified A2/A3 browser coverage green and add engineering work when a concrete responsive, accessibility, privacy/security, performance, PWA/offline, or session-flow gap is found.
+2. Keep browser automation on isolated synthetic fixtures and preserve the fail-closed adapter gates for schema, alternatives, sense, topic, provenance, rights/release, and per-game eligibility.
+3. Continue source discovery and rights/provenance work only in the private Engine; keep public pools empty until every publication gate passes.
+4. Retry O1 only through a supported direct response readback that can establish served-artifact identity. Provider build and uploaded CI artifact remain separate evidence.
