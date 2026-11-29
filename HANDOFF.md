@@ -1,20 +1,19 @@
 # Batak Toba Play — Handoff
 
-## Current checkpoint
+## Current verified checkpoint — 2026-11-29
 
-Validated web code checkpoint: main `1680127fa587613eb2c294c00d5803df87078b27`, tree `080571d5bf7ebad858ca613cceb9007ac2951581`. PR #250 recorded the checkpoint from head `0d2ec69c2b910e00b23fcf3fc1221c337b74e590`; exact-head Verify #46176815635 and post-merge main Verify #46177371510 passed.
+Public `main` is `944f5b17abc86092b72f5ff0f695ddb71d9d32fc` / tree `599b1f554d88c972aa8585aa20464cf80bebc48b`. PR #251 merged from head `6edf002de9948522f0abf222b009a4f0599733f3`. Exact-head Verify #46178221779 and post-merge main Verify #46178589900 passed.
 
-The main run passed 100 Playwright tests, build/drift and smoke checks, axe accessibility checks, and 12 Lighthouse mobile/desktop profiles (performance 97–100; accessibility 100). It uploaded the verified public site artifact. Cloudflare reported a successful provider production build for PR #250 commit `0d2ec69c`, build `492ee2ca-3c20-4263-aab0-e2ee96658227`; a direct readback proving which artifact is served remains NOT_VERIFIED.
+The post-merge run passed 252 Node tests, 100 Playwright tests, site/build/smoke checks, axe, Lighthouse, dist-drift, and public artifact upload. Twelve Lighthouse mobile/desktop profiles scored performance 96–100 and accessibility 100. Artifact `verified-public-site-dist-46178589900` (ID 15276404214) was downloaded and its SHA-256 `88a2dc8e98299773deb9b71c9171bc37560827f82af50b361dcd14acb70e01e6` matched GitHub's recorded digest. The 58-file `dist` archive has empty learning pools and lessons; scanning found no tested fixture markers or `B24-` private metadata identifiers.
 
-## Current public state
+Cloudflare Workers Builds reports successful production provider build `3063c4a6-409b-499c-9681-14d315ab9c63`, version `f23715a9-af70-41eb-b29b-32d2403dcb47`. Direct live response/artifact identity remains `NOT_VERIFIED`.
 
-Learning pools, lessons, and source registry are empty; topic routes remain noindex. Synthetic fixtures are isolated from production. This checkpoint did not add corpus records or private metadata. Historical Git/deployment exposure is not purged or rewritten.
+## Public boundary and readiness
 
-Readiness: ENGINEERING_READY=YES; DATA_READY=NO; PUBLICATION_READY=NO; LEARNING_READY=NO; MONETIZATION_READY=DEFERRED.
+Public source registry and learner pools are empty; empty topic routes remain noindex. No private Engine metadata or synthetic fixture content was added. Readiness: ENGINEERING_READY=YES; DATA_READY=NO; PUBLICATION_READY=NO; LEARNING_READY=NO; MONETIZATION_READY=DEFERRED. Historical Git/deployment exposure is not purged or rewritten.
 
 ## Resume
 
-1. Keep the verified A2/A3 acceptance green and add engineering work when a concrete responsive, accessibility, privacy/security, performance, PWA/offline, or session-flow gap is found.
-2. Keep browser automation on synthetic fixtures; preserve fail-closed schema, alternatives, sense, topic, provenance, rights/release, and per-game eligibility checks.
-3. Continue discovery and rights/provenance work only in the private Engine. Keep public pools empty until publication gates pass.
-4. O1 (direct live artifact identity) remains blocked on supported live response readback; provider build success alone is not that evidence.
+1. Continue website work only when a concrete code or acceptance gap is identified; keep exact-head CI and post-merge checks green.
+2. Retry O1 using a supported direct response method; do not treat a provider build or artifact upload as live identity proof.
+3. Continue B24 research only in the private Engine; do not transfer data or source metadata.
