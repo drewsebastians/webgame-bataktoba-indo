@@ -1,5 +1,13 @@
 # Progress Log — Public Webgame
 
+## 2026-11-30 — Remote refresh and checkpoint reconciliation
+
+- Refreshed public `main` at `31b7778df033914b7a63f138c4999fffce11c38d` / tree `06c5a01b4d34627868778676ca7753a979a8bb33`; Issue #2 remains closed and no PRs are open.
+- Latest Verify #46281110498 succeeded: 252 Node tests, 100 Playwright tests, and 12 Lighthouse profiles (97–100 performance, 100 accessibility). Artifact 15317644728 SHA-256 `d6cb26e1e3760d4adda3a58947dd39f6143908d7067bcff7812c033d1d863bdf` matches GitHub's digest.
+- Cloudflare Workers Builds check #141403416584 succeeded (build `3bcb57fb-c828-4db7-a417-611475977b29`, version `35df3402-4b2a-4bfd-92ce-e98f924fbd47`). Direct GET readback returned HTTP 503 from the upstream connection path; live artifact identity remains `NOT_VERIFIED`.
+- No new browser-product gap was found within the reviewed coverage. Public learner pools remain empty and no private Engine metadata or synthetic fixture payload was transferred.
+- Corrected the A3 row's status/task alignment in `WORK_QUEUE.csv`; readiness remains ENGINEERING_READY=YES; DATA_READY=NO; PUBLICATION_READY=NO; LEARNING_READY=NO; MONETIZATION_READY=DEFERRED.
+
 ## 2026-11-29 — PR #251 post-merge verification
 
 - Reverified the public repository, current `main` and tree, open PRs, Issue #2, latest Verify run, artifacts, and Cloudflare check.
