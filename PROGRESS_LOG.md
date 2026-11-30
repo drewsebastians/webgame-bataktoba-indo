@@ -1,12 +1,12 @@
 # Progress Log — Public Webgame
 
-## 2026-11-30 — Remote refresh and checkpoint reconciliation
+## 2026-11-30 — PR #254 post-merge verification
 
-- Refreshed public `main` at `31b7778df033914b7a63f138c4999fffce11c38d` / tree `06c5a01b4d34627868778676ca7753a979a8bb33`; Issue #2 remains closed and no PRs are open.
-- Latest Verify #46281110498 succeeded: 252 Node tests, 100 Playwright tests, and 12 Lighthouse profiles (97–100 performance, 100 accessibility). Artifact 15317644728 SHA-256 `d6cb26e1e3760d4adda3a58947dd39f6143908d7067bcff7812c033d1d863bdf` matches GitHub's digest.
-- Cloudflare Workers Builds check #141403416584 succeeded (build `3bcb57fb-c828-4db7-a417-611475977b29`, version `35df3402-4b2a-4bfd-92ce-e98f924fbd47`). Direct GET readback returned HTTP 503 from the upstream connection path; live artifact identity remains `NOT_VERIFIED`.
-- No new browser-product gap was found within the reviewed coverage. Public learner pools remain empty and no private Engine metadata or synthetic fixture payload was transferred.
-- Corrected the A3 row's status/task alignment in `WORK_QUEUE.csv`; readiness remains ENGINEERING_READY=YES; DATA_READY=NO; PUBLICATION_READY=NO; LEARNING_READY=NO; MONETIZATION_READY=DEFERRED.
+- Rechecked PUBLIC main at 0764513b7d466fcdb4c139fa33a5693305e60111 / tree 322e1f6984edf1ac830699187c874ad60da445fb; Issue #2 is closed and there are no open PRs.
+- PR #254 merged from exact head 651ea84c043d3c71ce106dde12eb3db177015d19. Exact-head Verify #46344100136 and post-merge Verify #46345575436 passed the full unit, build, browser, axe, Lighthouse, committed-dist drift, and artifact workflow.
+- Post-merge artifact 15343869297 (verified-public-site-dist-46345575436) SHA-256 ca697eb7760bb711bc406955202b3746fd25c731b6054d1e67f185fb6a370080; Lighthouse artifact 15343988440. Cloudflare Workers Build #141607170102 succeeded (build 8383b91b-8532-4022-960a-260fe92fd499; version aee62de0-4d39-4725-a6c0-df121dab73a4).
+- Direct GET to Pages default URL returned HTTP 503 from this environment; served content identity remains NOT_VERIFIED. No availability or artifact-identity claim is inferred from that response.
+- No new browser-product gap was found in the reviewed coverage. PR #254 changed documentation only; application code, public learner content, and private Engine metadata were unchanged. Readiness remains ENGINEERING_READY=YES; DATA_READY=NO; PUBLICATION_READY=NO; LEARNING_READY=NO; MONETIZATION_READY=DEFERRED.
 
 ## 2026-11-29 — PR #251 post-merge verification
 

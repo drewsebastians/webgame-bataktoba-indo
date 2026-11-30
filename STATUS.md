@@ -1,11 +1,10 @@
 ## Latest verified checkpoint — 2026-11-30
 
-- Reverified public repository visibility and remote `main`: `31b7778df033914b7a63f138c4999fffce11c38d` / tree `06c5a01b4d34627868778676ca7753a979a8bb33`. No open PRs; public Issue #2 is closed.
-- Latest `Verify` run #46281110498 on this exact `main` succeeded. It passed 252 Node tests, 100 Playwright tests, site/build/smoke/axe/Lighthouse checks, committed-dist drift, and artifact upload. Twelve Lighthouse profiles scored 97–100 performance and 100 accessibility.
-- Artifact `verified-public-site-dist-46281110498` (ID 15317644728) has SHA-256 `d6cb26e1e3760d4adda3a58947dd39f6143908d7067bcff7812c033d1d863bdf`, matching GitHub's artifact digest. It contains the public `dist`; published learner pools and lessons remain empty, and no restricted Engine metadata or synthetic fixture content was added.
-- Cloudflare Workers Builds check #141403416584 succeeded for this `main`: build `3bcb57fb-c828-4db7-a417-611475977b29`, version `35df3402-4b2a-4bfd-92ce-e98f924fbd47`.
-- A direct GET to `https://webgame-bataktoba-indo.pages.dev/` from this environment returned HTTP 503 with an upstream connection failure. This readback does not establish the served artifact identity; keep it `NOT_VERIFIED` and do not infer live availability from CI or provider checks.
-- Existing browser coverage includes the 320px layout and synthetic lesson, quiz, flashcard, dictionary, mistake-review, spaced-review, keyboard/touch, accessibility, privacy/security, performance, and offline paths. No new concrete product gap was found in this pass, so no application code changed.
+- Reverified the PUBLIC repository, current main, open PRs, Issue #2, workflows, artifacts, and Cloudflare check. Issue #2 is closed; no PRs are open after PR #254 merged.
+- PR #254 was a documentation-only checkpoint refresh. It merged from exact head 651ea84c043d3c71ce106dde12eb3db177015d19 as main 0764513b7d466fcdb4c139fa33a5693305e60111 / tree 322e1f6984edf1ac830699187c874ad60da445fb. Exact-head Verify #46344100136 and post-merge main Verify #46345575436 succeeded; the post-merge run passed the full unit, build, browser, axe, Lighthouse, and committed-dist verification workflow.
+- Post-merge public artifact: verified-public-site-dist-46345575436 (ID 15343869297), SHA-256 ca697eb7760bb711bc406955202b3746fd25c731b6054d1e67f185fb6a370080. Lighthouse reports artifact 15343988440. Cloudflare Workers Build check #141607170102 succeeded for this exact main: build 8383b91b-8532-4022-960a-260fe92fd499, version aee62de0-4d39-4725-a6c0-df121dab73a4.
+- A direct GET to https://webgame-bataktoba-indo.pages.dev/ returned HTTP 503 from this environment. No live page identity was obtained; keep it NOT_VERIFIED and do not infer the served artifact from CI or provider status.
+- Existing browser coverage exercises 320px layout and synthetic lesson, quiz, flashcards, dictionary, mistake review, spaced review, keyboard/touch, accessibility, privacy/security, performance, and offline paths. No new concrete product gap was found. No application code or production content changed, and no private Engine metadata or synthetic fixture content was transferred. Public learner pools and lessons remain empty.
 
 ### Readiness
 
@@ -13,10 +12,10 @@ ENGINEERING_READY=YES for tested browser code and verified CI artifact; DATA_REA
 
 ### Resume
 
-1. Continue browser work when a new, concrete UX, accessibility, privacy/security, performance, keyboard/touch, or PWA gap is identified.
-2. Keep synthetic fixtures isolated and preserve the fail-closed schema, alternatives, sense, topic, provenance, rights/release, and per-game eligibility gates.
-3. Keep O1 open; retry direct live readback only through a supported response path that can identify served content.
-4. Continue non-Bible `bbc` metadata discovery and rights/storage checks only in the private Engine; keep public pools empty and empty topic routes noindex.
+1. Continue browser work when a concrete UX, accessibility, privacy/security, performance, keyboard/touch, or PWA gap is identified.
+2. Keep synthetic fixtures isolated and preserve fail-closed schema, alternatives, sense, topic, provenance, rights/release, and per-game eligibility gates.
+3. Keep O1 open and preserve NOT_VERIFIED until a supported direct response readback identifies served content.
+4. Continue non-Bible bbc metadata discovery and rights/storage checks only in the private Engine; keep public pools empty and empty topic routes noindex.
 ---
 
 # Batak Toba Play — Status
